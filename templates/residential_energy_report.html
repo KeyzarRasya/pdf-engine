@@ -1180,7 +1180,7 @@
         </div>
         <div class="d-flex flex-column justify-content-center">
           <div class="fw-bold text-213a56" style="font-size: 7.8pt; margin-bottom: 0.2cm; line-height: 1">
-            {{ anomalies_and_opportunities.opportunities[0].description }}
+            {{ anomalies_and_opportunities.opportunity.description }}
           </div>
           <div class="d-flex align-items-center text-213a56" style="
                 font-size: 6.3pt;
@@ -1192,7 +1192,7 @@
                 width: fit-content;
                 margin-bottom: 0.2cm;
               ">
-            <span class="fw-bold">Potential Savings: </span> {{ anomalies_and_opportunities.opportunities[0].potential_savings_kwh | kwh}} kWh
+            <span class="fw-bold">Potential Savings: </span> {{ anomalies_and_opportunities.opportunity.potential_savings_kwh | kwh}} kWh
             <!-- DYNAMIC -->
           </div>
           <div class="d-flex align-items-center text-213a56" style="
@@ -1204,7 +1204,7 @@
                 border-radius: 6px;
                 width: fit-content;
               ">
-            <span class="fw-bold">Potential Cost Savings: </span> {{ anomalies_and_opportunities.opportunities[0].potential_savings_idr | rupiah }} Idr
+            <span class="fw-bold">Potential Cost Savings: </span> {{ anomalies_and_opportunities.opportunity.potential_savings_idr | rupiah }} Idr
             <!-- DYNAMIC -->
           </div>
         </div>
@@ -1327,7 +1327,7 @@
       });
 
       if (value >= 0 && value <= 1) {
-        bar.animate(value);
+        bar.animate(Math.abs(value));
       } else {
         bar.set(0);
       }
@@ -1335,13 +1335,13 @@
     createCircularProgress({
       selector: "#circle-container",
       trailColor: "white",
-      value: {{executive_summary.change_total_energy_kwh / 100}}, // DYNAMIC
+      value: {{executive_summary.change_total_energy_percent / 100}}, // DYNAMIC
       color: "#7ed957",
       icon: "{{ url_for('static', filename='assets/img/green_energy.png') }}",
       fontSize: "13.4pt",
       top: "-0.8cm",
       margin_top: "0.1cm",
-      isArrowUp: false,
+      isArrowUp: {{ (executive_summary.change_total_energy_percent > 0) | tojson }},
     });
     createCircularProgress({
       selector: "#blue-circle",
@@ -1691,7 +1691,7 @@
 
     createCircularProgress({
       selector: "#battery-circle",
-      value: {{progress_trends.battery_vs_last_period_kwh}}, // DYNAMIC
+      value: {{progress_trends.battery_vs_last_period_kwh / 100}}, // DYNAMIC
       color: "#e58383",
       icon: "{{ url_for('static', filename='assets/img/battery.png') }}",
       fontSize: "11.1pt",
