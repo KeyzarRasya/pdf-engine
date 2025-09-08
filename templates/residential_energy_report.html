@@ -14,12 +14,6 @@
     <base href="http://0.0.0.0:8000/">
   <link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }} " />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-     <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-        }
-    </style>
 
 </head>
 
@@ -1221,16 +1215,8 @@
     </div>
   </section>
 
-  <footer
-    class="d-flex flex-column justify-content-center align-items-center header-gradient-bg text-white position-relative overflow-hidden"
-    style="
-        border-top-left-radius: 50px;
-        border-top-right-radius: 50px;
-
-        margin-top: 3cm;
-        overflow: hidden;
-        height: 4.5cm;
-      ">
+  <footer class="d-flex flex-column justify-content-center align-items-center header-gradient-bg text-white position-relative overflow-hidden"
+    style="border-top-left-radius: 50px; border-top-right-radius: 50px; overflow: hidden; height: 4.5cm;">
     <div class="fw-bold" style="font-size: 12pt; margin-bottom: 0.1cm">
       Brought to you by
     </div>
@@ -1349,10 +1335,10 @@
     createCircularProgress({
       selector: "#circle-container",
       trailColor: "white",
-      value: 0.059, // DYNAMIC
+      value: {{executive_summary.change_total_energy_kwh / 100}}, // DYNAMIC
       color: "#7ed957",
       icon: "{{ url_for('static', filename='assets/img/green_energy.png') }}",
-      fontSize: "17.4pt",
+      fontSize: "13.4pt",
       top: "-0.8cm",
       margin_top: "0.1cm",
       isArrowUp: false,
@@ -1684,7 +1670,7 @@
       fontsize_percent: "6pt",
       isKwh: true,
       kwhText: "({{ progress_trends.current_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
-      isArrowUp: false,
+      isArrowUp: {{ (progress_trends.current_vs_last_period_kwh > 0) | tojson }},
     });
 
     createCircularProgress({
@@ -1699,7 +1685,8 @@
       icon_height: "0.49cm",
       fontsize_percent: "6pt",
       isKwh: true,
-      kwhText: "({{ progress_trends.current_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
+      kwhText: "({{ progress_trends.solar_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
+      isArrowUp: {{ (progress_trends.solar_vs_last_period_kwh > 0) | tojson }}
     });
 
     createCircularProgress({
@@ -1716,7 +1703,7 @@
       isKwh: true,
       kwhText: "kWh", // DYNAMIC
       kwhLeft: "0cm",
-      isArrowUp: false,
+      isArrowUp: {{(progress_trends.battery_vs_last_period_kwh > 0) | tojson}},
     });
   </script>
 </body>
