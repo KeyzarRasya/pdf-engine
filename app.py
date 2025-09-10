@@ -22,6 +22,7 @@ def residential_html():
 @app.route("/report/residential/pdf", methods=["POST"])
 def residential_pdf():
     data = request.get_json()
+    print(data)
     html_content = render_template("residential_energy_report.html", **data)
 
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp_pdf:
