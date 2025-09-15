@@ -2,19 +2,18 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-    rel="stylesheet" />
-    <base href="http://0.0.0.0:8000/">
-  <link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }} " />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Document</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+  rel="stylesheet" />
+  <base href="http://0.0.0.0:8000/">
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }} " />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 
 <body>
@@ -128,7 +127,7 @@
           </div>
           <div class="d-flex">
             <div class="d-flex justify-content-center align-items-center text-213a56 fw-semibold" style="
-                  font-size: 9.7pt;
+                  font-size: 11.7pt;
                   height: 0.66cm;
                   margin-right: 0.1cm;
                   white-space: nowrap;
@@ -137,19 +136,19 @@
               <!-- DYNAMIC  -->
             </div>
             <div class="d-flex justify-content-center align-items-center text-213a56 fw-normal" style="
-                  font-size: 7pt;
+                  font-size: 8pt;
                   margin-top: 0.1cm;
                   height: 0.28cm;
                   margin-left: 0.1cm;
                 ">
-              <i class="fa-solid fa-down-long" style="
+              <i class="fa-solid {{ 'fa-up-long' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else 'fa-down-long' }}" style="
                     font-size: 14px;
-                    color: #62cb35;
+                    color: {{ '#e74c3c' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else '#62cb35' }};
                     transform: scaleY(1);
                     margin-right: 0.1cm;
                   "></i>
 
-              {{ (executive_summary.current_total_energy_kwh - executive_summary.previous_total_energy_kwh) | kwh }} kWh
+              {{ executive_summary.change_total_energy_percent}}%
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -171,23 +170,23 @@
           </div>
           <div class="d-flex">
             <div class="d-flex justify-content-center align-items-center text-213a56 fw-semibold"
-              style="font-size: 9.7pt; height: 0.66cm; white-space: nowrap">
-              {{ executive_summary.current_total_cost_idr | rupiah }} IDR
+              style="font-size: 11.7pt; height: 0.66cm; white-space: nowrap">
+              Rp.{{ executive_summary.current_total_cost_idr | rupiah }}
               <!-- DYNAMIC  -->
             </div>
             <div class="d-flex justify-content-center align-items-center text-213a56 fw-normal" style="
-                  font-size: 7pt;
+                  font-size: 8pt;
                   margin-top: 0.1cm;
                   height: 0.28cm;
                   margin-left: 0.15cm;
                 ">
-              <i class="fa-solid fa-down-long" style="
+              <i class="fa-solid {{ 'fa-up-long' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else 'fa-down-long' }}" style="
                     font-size: 14px;
-                    color: #62cb35;
+                    color: {{ '#e74c3c' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else '#62cb35' }};
                     transform: scaleY(1);
                     margin-right: 0.1cm;
                   "></i>
-              {{ (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) | rupiah }} IDR
+              {{ executive_summary.change_total_cost_percent }}%
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -335,7 +334,7 @@
           style="width: 1.42cm; height: 1.42cm; outline: 2px solid #ffa824">
           <img style="width: 0.66cm; height: 0.69cm; margin-top: 0.1cm" src="{{ url_for('static', filename='assets/img/solar.png') }} " />
           <div class="text-213a56" style="font-size: 5.3pt">
-            26.8 kWh
+            {{ source_breakdown.solar_to_home_kwh | round | kwh }} kWh
             <!-- DYNAMIC  -->
           </div>
         </div>
@@ -357,7 +356,7 @@
             style="width: 1.42cm; height: 1.42cm; outline: 2px solid #e58383">
             <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.2cm" src="{{ url_for('static', filename='assets/img/home.png') }} " />
             <div class="text-213a56" style="font-size: 5.3pt">
-              58.8 kWh
+              {{ (source_breakdown.solar_to_home_kwh + source_breakdown.grid_export_kwh + source_breakdown.battery_discharge_kwh) | round | kwh }} kWh
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -386,54 +385,7 @@
             padding-left: 0.3cm;
             margin-block: 0.5cm;
           ">
-        <div class="text-213a56 fw-bold" style="font-size: 7.3pt; margin-bottom: 0.2cm">
-          Source Breakdown
-        </div>
-        <div class="d-flex justify-content-center align-items-center bg-white border-a0cbff" style="
-              width: 3.28cm;
-              height: 2.32cm;
-              border-radius: 13px;
-              margin-bottom: 0.5cm;
-            ">
-          <div class="d-flex flex-column justify-content-center h-100" style="margin-right: 0.1cm">
-            <div class="d-flex">
-              <div class="rounded-circle bg-ffa824" style="width: 0.1cm; height: 0.1cm; margin-right: 0.1cm"></div>
-              <div>
-                <div class="text-213a56" style="font-size: 3.9pt">Solar</div>
-                <div class="text-213a56 fw-bold" style="font-size: 8.2pt">
-                  {{ source_breakdown.solar_percentages }}
-                  <!-- DYNAMIC  -->
-                </div>
-              </div>
-            </div>
-            <div class="d-flex">
-              <div class="rounded-circle bg-5380cb" style="width: 0.1cm; height: 0.1cm; margin-right: 0.1cm"></div>
-              <div>
-                <div class="text-213a56" style="font-size: 3.9pt">Grid</div>
-                <div class="text-213a56 fw-bold" style="font-size: 8.2pt">
-                  {{ source_breakdown.grid_percentages }}
-                  <!-- DYNAMIC  -->
-                </div>
-              </div>
-            </div>
-            <div class="d-flex">
-              <div class="rounded-circle bg-30ba95" style="width: 0.1cm; height: 0.1cm; margin-right: 0.1cm"></div>
-              <div>
-                <div class="text-213a56" style="font-size: 3.9pt">
-                  Battery
-                </div>
-                <div class="text-213a56 fw-bold" style="font-size: 8.2pt">
-                  {{ source_breakdown.battery_percentages }}
-                  <!-- DYNAMIC  -->
-                </div>
-              </div>
-            </div>
-          </div>
-          <div style="width: 1.8cm; height: 1.8cm">
-            <div class="doughnut w-100 h-100"></div>
-          </div>
-        </div>
-        <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.1cm">
+        <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.2cm">
           Net Consumption
         </div>
         <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
@@ -446,13 +398,35 @@
           <canvas id="gaugeChart" width="400" height="200" class="w-100 h-100"></canvas>
 
           <div class="fw-bold text-213a56" style="font-size: 8.2pt">
-            36 <span style="font-size: 5.3pt">kWh</span>
+            {{ (source_breakdown.grid_import_kwh - source_breakdown.grid_export_kwh) | abs }} <span style="font-size: 5.3pt">kWh</span>
             <!-- DYNAMIC  -->
           </div>
-          <div class="text-213a56" style="font-size: 3.9pt; margin-bottom: 0.2cm">
+          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm">
             Nett consumed from the grid
           </div>
         </div>
+
+        <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.1cm; margin-top: 0.5cm;">
+          Self Sufficiency
+        </div>
+        <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
+              width: 3.28cm;
+              height: 2.16cm;
+              border-radius: 13px;
+              padding-inline: 0.4cm;
+              padding-top: 0.2cm;
+            ">
+          <canvas id="sufficiency-chart" width="400" height="200" class="w-100 h-100"></canvas>
+
+          <div class="fw-bold text-213a56" style="font-size: 8.2pt">
+            {{ source_breakdown.self_sufficiency }} <span style="font-size: 5.3pt">%</span>
+            <!-- DYNAMIC  -->
+          </div>
+          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm">
+            Self-Sufficiency
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -513,108 +487,59 @@
               <canvas id="myPieChart" width="559" height="464" style="width: 100%; height: 100%"></canvas>
             </div>
           </div>
-          <div class="d-flex flex-column justify-content-center" style="width: 3.62cm">
-            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" style="
-                  min-height: 1.93cm;
-                  border-radius: 9px;
-                  margin-bottom: 0.4cm;
-                ">
-              <div class="fw-bold text-213a56" style="font-size: 5.8pt; margin-right: 0.3cm">
-                <div>Top Consume</div>
-                <div class="position-relative d-flex align-items-end" style="height: 2cm; height: 0.9cm">
-                  <div class="d-flex align-items-end position-absolute start-0" style="top: 0.17cm">
-                    <div class="d-flex justify-content-center bg-5380cb" style="
-                          padding-inline: 0.1cm;
-                          padding-top: 0.05cm;
-                          color: white;
-                          width: fit-content;
-                          font-size: 5.8pt;
-                          margin-top: 0.07cm;
-                          border-radius: 4px;
-                          border-bottom-left-radius: 0cm;
-                          padding-top: 0.07cm;
-                          border-bottom-right-radius: 0cm;
-                          border-top-left-radius: 0.2cm;
-                        ">
-                      Untrack
-                    </div>
-                    <div class="bg-5380cb" style="
-                          height: 0.2cm;
-                          width: 0.4cm;
-                          margin-bottom: 0.1cm;
-                        ">
-                      <div class="w-100 h-100" style="
-                            border-bottom-left-radius: 100cm;
-                            background: linear-gradient(
-                              2000deg,
-                              #eaf2f7,
-                              #d9edfc
-                            );
-                            margin-bottom: 10cm;
-                          "></div>
-                    </div>
-                  </div>
-                  <div class="d-flex justify-content-center align-items-center bg-5380cb" style="
-                        padding-inline: 0.1cm;
-                        padding-block: 0.05cm;
-                        color: white;
-                        width: fit-content;
-                        font-size: 5.8pt;
-                        border-radius: 100cm;
-                        border-top-left-radius: 0cm;
-                        border-bottom-left-radius: 40cm;
-                        height: 0.4cm;
-                      ">
-                    Consumption
-                  </div>
+          <div class="d-flex flex-column justify-content-center" style="width: cm">
+
+            <!-- Top Consume -->
+            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
+                style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
+              
+              <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
+                <div class="text-truncate">Top Consume</div>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-5380cb mt-1 px-1 py-1 text-white"
+                    style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  {{ device_insights.top_consume_name }}
                 </div>
               </div>
-              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
-                style="width: 1.48cm; height: 1.48cm">
-                <div id="blue-circle" style="width: 1.28cm; height: 1.28cm"></div>
+
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle flex-shrink-0"
+                  style="width: 1.48cm; height: 1.48cm;">
+                <div id="blue-circle" style="width: 1.28cm; height: 1.28cm;"></div>
               </div>
             </div>
-            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" style="
-                  min-height: 1.93cm;
-                  border-radius: 9px;
-                  margin-bottom: 0.4cm;
-                ">
-              <div class="fw-bold text-213a56" style="font-size: 5.8pt; margin-right: 0.3cm">
-                <div>Top Change +</div>
-                <div class="d-flex justify-content-center align-items-center rounded-pill bg-e58383" style="
-                      padding-inline: 0.1cm;
-                      padding-block: 0.05cm;
-                      color: white;
-                      width: fit-content;
-                      font-size: 3.8pt;
-                      margin-top: 0.07cm;
-                    ">
+
+            <!-- Top Change + -->
+            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
+                style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
+              
+              <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
+                <div class="text-truncate">Top Change +</div>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-e58383 mt-1 px-1 py-1 text-white"
+                    style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   {{ device_insights.top_change_plus_device }}
                 </div>
               </div>
-              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
-                style="width: 1.48cm; height: 1.48cm">
-                <div id="lampu-circle" style="width: 1.28cm; height: 1.28cm"></div>
+
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle flex-shrink-0"
+                  style="width: 1.48cm; height: 1.48cm;">
+                <div id="lampu-circle" style="width: 1.28cm; height: 1.28cm;"></div>
               </div>
             </div>
-            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff"
-              style="min-height: 1.93cm; border-radius: 9px">
-              <div class="fw-bold text-213a56" style="font-size: 5.8pt; margin-right: 0.3cm">
-                <div>Top Change -</div>
-                <div class="d-flex justify-content-center align-items-center rounded-pill bg-896db7" style="
-                      padding-inline: 0.1cm;
-                      padding-block: 0.05cm;
-                      color: white;
-                      width: fit-content;
-                      font-size: 3.8pt;
-                      margin-top: 0.07cm;
-                    ">
+            
+            <!-- Top Change - -->
+            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
+                style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
+
+              <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
+                <div class="text-truncate">Top Change -</div>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-896db7 mt-1 px-1 py-1 text-white"
+                    style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   {{ device_insights.top_change_min_device }}
                 </div>
               </div>
-              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
-                style="width: 1.48cm; height: 1.48cm">
-                <div id="kulkas-circle" style="width: 1.28cm; height: 1.28cm"></div>
+
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle flex-shrink-0"
+                  style="width: 1.48cm; height: 1.48cm;">
+                <div id="kulkas-circle" style="width: 1.28cm; height: 1.28cm;"></div>
               </div>
             </div>
           </div>
@@ -676,19 +601,18 @@
             </div>
           </div>
           <div class="text-213a56" style="
-                font-size: 5.3pt;
+                font-size: 6.3pt;
                 background-color: #7ed957;
-                padding: 0.3cm;
+                padding: 0.2cm;
                 border-radius: 9px;
               ">
-            <span class="fw-bold">Change: </span> {{ cost_optimization.cost_change_idr | rupiah }} IDR
+            <span class="fw-bold">Change: </span> Rp.{{ cost_optimization.cost_change_idr | rupiah }}
             <!-- DYNAMIC  -->
           </div>
         </div>
       </div>
-      <div class="text-213a56" style="font-size: 6.5pt; margin-bottom: 0.4cm">
-        Cost reduction achieved mainly via reduced grid import and increased
-        solar utilization. Further savings possible with time-shifting.
+      <div class="text-213a56" style="font-size: 7.5pt; margin-bottom: 0.4cm">
+        {{ device_insights.device_insight_text }}
       </div>
       <div class="position-relative d-flex flex-column justify-content-center progress-gradient-bg border-5ab69e"
         style="border-radius: 11px; padding-inline: 0.3cm">
@@ -719,7 +643,7 @@
               width: fit-content;
               margin-bottom: 0.2cm;
             ">
-          <span class="fw-bold">Suggested Additional Savings:</span> {{ cost_optimization.suggested_additional_savings_idr | rupiah }} IDR
+          <span class="fw-bold">Suggested Additional Savings:</span> Rp.{{ cost_optimization.suggested_additional_savings_idr | rupiah }}
           <!-- DYNAMIC  -->
         </div>
       </div>
@@ -727,7 +651,7 @@
   </section>
 
   <!-- 04 Solar & Battery + Trends -->
-  <section class="d-flex justify-content-center" style="margin-bottom: 1cm">
+  <section class="d-flex justify-content-center" style="margin-bottom: 0cm; page-break-before: always; padding-top: 1.5cm;">
     <div class="d-flex position-relative">
       <div class="d-flex flex-column">
         <div class="position-absolute bottom-0 start-0" style="
@@ -797,7 +721,7 @@
                 </div>
                 <div class="d-flex justify-content-center align-items-center position-relative"
                   style="width: 0.92cm; height: 0.92cm">
-                  <div class="position-absolute" style="color: white; font-size: 8.2pt">
+                  <div class="position-absolute" style="color: white; font-size: 8.2pt; font-weight: bold;">
                     {{ solar_battery_performance.battery_cycles | round }}
                     <!-- DYNAMIC -->
                   </div>
@@ -829,14 +753,15 @@
                           height: 0.78cm;
                           border-radius: 50%;
                           border: 1px solid white;
-                          font-size: 8.2pt;
+                          font-size: 7.2pt;
                           line-height: 1;
+                          font-weight: bold;
                         ">
                       <div>
                         {{ solar_battery_performance.solar_missed_self_consumption_kwh | round }}
                         <!-- DYNAMIC -->
                       </div>
-                      <div style="font-size: 5pt; margin-top: -1px">kWh</div>
+                      <div style="font-size: 5pt; margin-top: -1px; font-weight: bold;">kWh</div>
                     </div>
                   </div>
                 </div>
@@ -851,7 +776,7 @@
                 padding-inline: 0.4cm;
               ">
             <div class="fw-bold" style="font-size: 8.7pt">Performance</div>
-            <div class="text-213a56" style="font-size: 6.5pt">
+            <div class="text-213a56" style="font-size: 7.5pt">
               {{ solar_battery_performance.performance_text }}
             </div>
           </div>
@@ -873,7 +798,7 @@
               <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
                 Power Usage
               </div>
-              <div class="text-213a56" style="font-size: 4.7pt; margin-bottom: 0.1cm">
+              <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
                 Current vs Last Period
               </div>
               <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
@@ -886,7 +811,7 @@
               <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
                 Solar Generation
               </div>
-              <div class="text-213a56" style="font-size: 4.7pt; margin-bottom: 0.1cm">
+              <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
                 Current vs Last Period
               </div>
               <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
@@ -899,7 +824,7 @@
               <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
                 Battery Usage
               </div>
-              <div class="text-213a56" style="font-size: 4.7pt; margin-bottom: 0.1cm">
+              <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
                 Current vs Last Period
               </div>
               <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
@@ -916,7 +841,7 @@
                 padding-inline: 0.4cm;
               ">
             <div class="fw-bold" style="font-size: 8.7pt">Performance</div>
-            <div class="text-213a56" style="font-size: 6.5pt">
+            <div class="text-213a56" style="font-size: 7.5pt">
               {{ progress_trends.trend_text }}
             </div>
           </div>
@@ -1072,7 +997,7 @@
         </div>
         <img src="{{ url_for('static', filename='assets/img/tree.png') }} " style="width: 2.97cm; height: 2.78cm; margin-bottom: 0.2cm" />
         <div class="fw-bold text-213a56" style="font-size: 23.1pt">
-          {{ environmental_impact.equivalent_trees_planted }}
+          {{ environmental_impact.equivalent_trees_planted | round }}
           <!-- DYNAMIC --><span class="fw-bold text-213a56" style="font-size: 10.8pt">trees</span>
         </div>
       </div>
@@ -1134,10 +1059,10 @@
           </div>
           <div class="d-flex flex-column justify-content-center">
             <div class="fw-bold text-213a56" style="font-size: 9pt; margin-bottom: 0.2cm; line-height: 1">
-              Dispenser Ruang Tamu
+              {{ anomalies_and_opportunities.anomalies[0].anomaly_type }}
             </div>
             <div class="text-213a56" style="font-size: 6.8pt; line-height: 1">
-              Spike in dispenser usage
+              {{ anomalies_and_opportunities.anomalies[0].related_device_or_time }}
             </div>
             <div class="fw-bold" style="
                   font-size: 20.6pt;
@@ -1183,7 +1108,7 @@
             {{ anomalies_and_opportunities.opportunity.description }}
           </div>
           <div class="d-flex align-items-center text-213a56" style="
-                font-size: 6.3pt;
+                font-size: 7.3pt;
                 background-color: #7ed957;
                 height: 0.57cm;
                 line-height: 1;
@@ -1196,7 +1121,7 @@
             <!-- DYNAMIC -->
           </div>
           <div class="d-flex align-items-center text-213a56" style="
-                font-size: 6.3pt;
+                font-size: 7.3pt;
                 background-color: #7ed957;
                 height: 0.57cm;
                 line-height: 1;
@@ -1204,19 +1129,25 @@
                 border-radius: 6px;
                 width: fit-content;
               ">
-            <span class="fw-bold">Potential Cost Savings: </span> {{ anomalies_and_opportunities.opportunity.potential_savings_idr | rupiah }} Idr
+            <span class="fw-bold">Potential Cost Savings: </span> Rp.{{ anomalies_and_opportunities.opportunity.potential_savings_idr | rupiah }}
             <!-- DYNAMIC -->
           </div>
         </div>
       </div>
-      <div class="text-213a56" style="line-height: 1; font-size: 6.5pt">
+      <div class="text-213a56" style="line-height: 1; font-size: 7.5pt">
         {{ anomalies_and_opportunities.anomaly_summary_text }}
       </div>
     </div>
   </section>
 
-  <footer class="d-flex flex-column justify-content-center align-items-center header-gradient-bg text-white position-relative overflow-hidden"
-    style="border-top-left-radius: 50px; border-top-right-radius: 50px; overflow: hidden; height: 4.5cm;">
+  <footer
+    class="d-flex flex-column justify-content-center align-items-center header-gradient-bg text-white position-relative overflow-hidden"
+    style="
+        border-top-left-radius: 50px;
+        border-top-right-radius: 50px;
+        overflow: hidden;
+        height: 4.5cm;
+      ">
     <div class="fw-bold" style="font-size: 12pt; margin-bottom: 0.1cm">
       Brought to you by
     </div>
@@ -1232,6 +1163,31 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
 
   <script>
+
+    // Source Breakdown
+    // const dgCtx = document.getElementById('dgChart').getContext('2d');
+
+    // new Chart(dgCtx, {
+    //   type: 'doughnut',
+    //   data: {
+    //     labels: ['Blue', 'Orange', 'Green'],
+    //     datasets: [{
+    //       data: [{{source_breakdown.solar_percentages}}, {{source_breakdown.grid_percentages}}],
+    //       backgroundColor: ['#5380cb', '#ffa824', '#30ba95'],
+    //       borderWidth: 0
+    //     }]
+    //   },
+    //   options: {
+    //     responsive: true,
+    //     maintainAspectRatio: false,
+    //     cutout: '70%',
+    //     plugins: {
+    //       legend: { display: false },
+    //       tooltip: { enabled: false }
+    //     }
+    //   }
+    // });
+
     function createCircularProgress({
       selector,
       value = 0.75,
@@ -1245,7 +1201,7 @@
       icon_height = "0.57cm",
       fontsize_percent = "8pt",
       isKwh = false,
-      kwhText = "(-3.7 kWh)",
+      kwhText = "",
       isArrow = true,
       isArrowUp = true,
       arrowSize = "9px",
@@ -1326,7 +1282,11 @@
         },
       });
 
-      
+      if (value >= 0 && value <= 1) {
+        bar.animate(value);
+      } else {
+        bar.set(0);
+      }
     }
     createCircularProgress({
       selector: "#circle-container",
@@ -1337,73 +1297,74 @@
       fontSize: "13.4pt",
       top: "-0.8cm",
       margin_top: "0.1cm",
-      isArrowUp: {{ (executive_summary.change_total_energy_percent > 0) | tojson }},
+      isArrowUp: false,
     });
     createCircularProgress({
       selector: "#blue-circle",
-      value: 0.5, // DYNAMIC
-      color: "#3267c0",
-      icon: "{{ url_for('static', filename='assets/img/darkblue_energy.png') }} ",
-      fontSize: "9.4pt",
+      value: {{ device_insights.top_consume_percent / 100 }}, // DYNAMIC
+      color: "#e58383",
+      icon: "{{ url_for('static', filename='assets/img/darkblue_energy.png') }}",
+      fontSize: "8.4pt",
       top: "-0.6cm",
       margin_top: "0cm",
       icon_width: "0.47cm",
       icon_height: "0.49cm",
-      fontsize_percent: "0pt",
+      fontsize_percent: "4.7pt",
       isKwh: true,
-      kwhText: "kWh", // DYNAMIC
+      // kwhText: "({{ device_insights.top_change_plus_comparison_kwh | kwh  }} kWh)", // DYNAMIC
       kwhLeft: "0cm",
-      isArrow: false,
+      arrowColor: "#e58383",
+      isArrowUp: {{ ((device_insights.top_consume_percent / 100) > 0 ) | tojson }},
     });
     createCircularProgress({
       selector: "#lampu-circle",
       value: {{ device_insights.top_change_plus_percent / 100 }}, // DYNAMIC
       color: "#e58383",
       icon: "{{ url_for('static', filename='assets/img/darkblue_energy.png') }}",
-      fontSize: "9.4pt",
+      fontSize: "8.4pt",
       top: "-0.6cm",
       margin_top: "0cm",
       icon_width: "0.47cm",
       icon_height: "0.49cm",
       fontsize_percent: "4.7pt",
       isKwh: true,
-      kwhText: "({{ device_insights.top_change_plus_comparison_kwh }} kWh)", // DYNAMIC
+      // kwhText: "({{ device_insights.top_change_plus_comparison_kwh | kwh  }} kWh)", // DYNAMIC
       kwhLeft: "0cm",
       arrowColor: "#e58383",
+      isArrowUp: {{ ((device_insights.top_change_plus_percent / 100) > 0 ) | tojson }}
     });
     createCircularProgress({
       selector: "#kulkas-circle",
       value: {{ device_insights.top_change_min_percent / 100 }}, // DYNAMIC
       color: "#896db7",
       icon: "{{ url_for('static', filename='assets/img/darkblue_energy.png') }}",
-      fontSize: "9.4pt",
+      fontSize: "8.4pt",
       top: "-0.6cm",
       margin_top: "0cm",
       icon_width: "0.47cm",
       icon_height: "0.49cm",
       fontsize_percent: "4.7pt",
       isKwh: true,
-      kwhText: "({{ device_insights.top_change_min_comparison_kwh }} kWh)", // DYNAMIC
+      // kwhText: "({{ device_insights.top_change_min_comparison_kwh | kwh }} kWh)", // DYNAMIC
       kwhLeft: "0cm",
-      isArrowUp: false,
+      isArrowUp: {{ ((device_insights.top_change_min_percent / 100) > 0 ) | tojson }},
     });
+
     const ctx = document.getElementById("myPieChart").getContext("2d");
-    const devices = {{ device_insights.devices | tojson }}
+    const devices = {{ device_insights.devices | tojson }};
     const deviceNames = devices.map(d => d.device_name);
-    const devicePercentages = devices.map(d => d.device_percentage)
+    const totalKwh = devices.reduce((sum, d) => sum + d.energy_usage_kwh, 0);
+    const devicePercentages = devices.map(d => (d.energy_usage_kwh / totalKwh) * 100);
+    const backgroundColors = [
+      "#3cc", "#96c", "#fa3", "#e77", "#7c5", "#4b70c0", "#ccc"
+    ].slice(0, deviceNames.length);
+
     const data = {
       labels: deviceNames,
       datasets: [
         {
-          data: devicePercentages, // DYNAMIC
-          backgroundColor: [
-            "#3cc",
-            "#96c",
-            "#fa3",
-            "#e77",
-            "#7c5",
-            "#4b70c0",
-          ],
+          data: devicePercentages,
+          backgroundColor: backgroundColors,
           borderWidth: 0,
         },
       ],
@@ -1428,17 +1389,27 @@
             color: "black",
             formatter: (value, ctx) => {
               const label = ctx.chart.data.labels[ctx.dataIndex];
-              return `${label}\n${value}%`;
+              return `${value.toFixed(1)}%`;
             },
             anchor: "end",
             align: "end",
-            offset: 2,
+            offset: 3,
             font: {
               size: 16,
             },
           },
           legend: {
-            display: false,
+            display: true,
+            position: "bottom",
+            labels: {
+              padding:20,
+              font: {
+                size:16,
+                weight: "bold",
+              },
+              boxWidth:10,
+              boxHeight:10,
+            },
           },
         },
       },
@@ -1446,6 +1417,7 @@
     };
 
     new Chart(ctx, config);
+
 
     const ctx_2 = document.getElementById("roundedBarChart").getContext("2d");
 
@@ -1484,7 +1456,9 @@
               weight: "bold",
               size: 150,
             },
-            formatter: (value) => value.toFixed(3),
+            formatter: (value) => {
+            return Math.round(value).toLocaleString("id-ID");
+          },
             color: "#1f3652",
           },
         },
@@ -1512,29 +1486,25 @@
       data: {
         labels: [
           "00.00",
-          "02.00",
-          "04.00",
+          "03.00",
           "06.00",
-          "08.00",
-          "10.00",
+          "09.00",
           "12.00",
-          "14.00",
-          "16.00",
+          "15.00",
           "18.00",
-          "20.00",
-          "22.00",
+          "21.00",
         ],
         datasets: [
           {
             label: "Aktivitas",
-            data: [2, 1, 2, 4, 6, 4, 3, 3.5, 3.7, 2.5, 3.4, 2], // DYNAMIC
+            data: [2, 1, 2, 4, 6, 4, 3, 3.5], // DYNAMIC
             backgroundColor: "#1d2b47",
           },
         ],
       },
       options: {
         responsive: true,
-        maintainAspectRatio: false,
+        maintainAspectRatio: true,
         scales: {
           y: {
             beginAtZero: true,
@@ -1548,8 +1518,11 @@
           x: {
             ticks: {
               font: {
-                size: 5,
+                size: 10,
+                weight: "bold",
               },
+              maxRotation: 0, // biar gak miring
+              minRotation: 0, // biar tetap horizontal
               callback: function (value, index) {
                 const interval = 2;
                 return index % interval === 0
@@ -1567,15 +1540,18 @@
       },
     });
 
-    const value = 90;
-
+    const maxGrid = {{ source_breakdown.grid_import_kwh }} > {{ source_breakdown.grid_export_kwh }} ? {{ source_breakdown.grid_import_kwh }} : {{ source_breakdown.grid_export_kwh }};
+    const isLeft = {{ source_breakdown.grid_import_kwh }} > {{ source_breakdown.grid_export_kwh }}
+    const nett = Math.abs({{ source_breakdown.grid_import_kwh }} - {{ source_breakdown.grid_export_kwh }})
+    const gridPercent = (nett / maxGrid) * 100;
+    const value = isLeft? 50 - ((gridPercent / 100) * 50) : gridPercent;
     const gaugeChart = new Chart(document.getElementById("gaugeChart"), {
       type: "doughnut",
       data: {
         labels: ["Low", "High"],
         datasets: [
           {
-            data: [90, 10], // DYNAMIC
+            data: [50, 50], // DYNAMIC
             backgroundColor: ["#5a86d6", "#9370db"],
             borderWidth: 0,
             cutout: "55%",
@@ -1601,7 +1577,70 @@
               data,
             } = chart;
             const needleValue = value;
-            const angle = Math.PI + (1 - needleValue / 100) * Math.PI;
+            const angle = Math.PI + (needleValue / 100) * Math.PI;
+
+            const cx = chart.getDatasetMeta(0).data[0].x;
+            const cy = chart.getDatasetMeta(0).data[0].y;
+            const radius = chart.getDatasetMeta(0).data[0].outerRadius;
+
+            const needleLength = radius * 0.9;
+            const needleRadius = 6;
+
+            const x = cx + needleLength * Math.cos(angle);
+            const y = cy + needleLength * Math.sin(angle);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x, y);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#1d2b47";
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, needleRadius, 0, Math.PI * 2);
+            ctx.fillStyle = "#1d2b47";
+            ctx.fill();
+          },
+        },
+      ],
+    });
+
+    const sufficiencyValue = {{ source_breakdown.self_sufficiency }};
+    const sufficiency = new Chart(document.getElementById("sufficiency-chart"), {
+      type: "doughnut",
+      data: {
+        labels: ["Low", "High"],
+        datasets: [
+          {
+            data: [{{source_breakdown.self_sufficiency}}, 100 - {{ source_breakdown.self_sufficiency }}], // DYNAMIC
+            backgroundColor: ["#ffb703", "#dee2e6"],
+            borderWidth: 0,
+            cutout: "55%",
+            rotation: -90,
+            circumference: 180,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {display: false},
+          tooltip: {enabled: false},
+        },
+      },
+      plugins: [
+        {
+          id: "needle",
+          afterDatasetDraw(chart, args, options) {
+            const {
+              ctx,
+              chartArea: {width, height, top},
+              data,
+            } = chart;
+            const needleValue = sufficiencyValue;
+            const angle = Math.PI + (needleValue / 100) * Math.PI;
 
             const cx = chart.getDatasetMeta(0).data[0].x;
             const cy = chart.getDatasetMeta(0).data[0].y;
@@ -1636,7 +1675,7 @@
       value: {{ solar_battery_performance.solar_utilization_percent / 100 }}, // DYNAMIC
       color: "#ffa824",
       icon: "{{ url_for('static', filename='assets/img/solar.png') }} ",
-      fontSize: "13.6pt",
+      fontSize: "11.6pt",
       top: "-0.6cm",
       margin_top: "0.2cm",
       isArrow: false,
@@ -1647,7 +1686,7 @@
       value: {{ solar_battery_performance.battery_efficiency_percent / 100 }}, // DYNAMIC
       color: "#e58383",
       icon: "{{ url_for('static', filename='assets/img/battery.png') }} ",
-      fontSize: "13.6pt",
+      fontSize: "11.6pt",
       top: "-0.6cm",
       margin_top: "0.2cm",
       isArrow: false,
@@ -1665,7 +1704,7 @@
       icon_height: "0.49cm",
       fontsize_percent: "6pt",
       isKwh: true,
-      kwhText: "({{ progress_trends.current_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
+      // kwhText: "({{ progress_trends.current_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
       isArrowUp: {{ (progress_trends.current_vs_last_period_kwh > 0) | tojson }},
     });
 
@@ -1681,13 +1720,13 @@
       icon_height: "0.49cm",
       fontsize_percent: "6pt",
       isKwh: true,
-      kwhText: "({{ progress_trends.solar_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
+      // kwhText: "({{ progress_trends.solar_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
       isArrowUp: {{ (progress_trends.solar_vs_last_period_kwh > 0) | tojson }}
     });
 
     createCircularProgress({
       selector: "#battery-circle",
-      value: {{progress_trends.battery_vs_last_period_kwh / 100}}, // DYNAMIC
+      value: {{progress_trends.battery_vs_last_period_percent / 100}}, // DYNAMIC
       color: "#e58383",
       icon: "{{ url_for('static', filename='assets/img/battery.png') }}",
       fontSize: "11.1pt",
@@ -1697,7 +1736,7 @@
       icon_height: "0.49cm",
       fontsize_percent: "6pt",
       isKwh: true,
-      kwhText: "kWh", // DYNAMIC
+      // kwhText: "({{ progress_trends.battery_vs_last_period_kwh | kwh }}) kWh", // DYNAMIC
       kwhLeft: "0cm",
       isArrowUp: {{(progress_trends.battery_vs_last_period_kwh > 0) | tojson}},
     });
