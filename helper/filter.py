@@ -7,14 +7,13 @@ def format_rupiah(value):
 
 def format_kwh(value):
     try:
-        value = float(value)
+        value = int(float(value))  # ubah jadi int (otomatis buang koma)
     except (ValueError, TypeError):
         return value
-    formatted = f"{value:,.1f}"
-    formatted = formatted.replace(",", "X")  
-    formatted = formatted.replace(".", ",")  
-    formatted = formatted.replace("X", ".")  
+    formatted = f"{value:,.0f}"
+    formatted = formatted.replace(",", ".")  # ubah pemisah ribuan
     return formatted
+
 
 def format_hour(hour):
     try:
