@@ -22,3 +22,6 @@ docker-compose up -d --build
 ```
 
 This will stop and remove the existing container, rebuild the image with the latest changes, and start a new container.
+
+## Note
+Report_Agustus.json merupakan file json yang sudah diubah, format.py merupakan Report_Agustus.json yang menghighlight perubahan pada struktur JSON
