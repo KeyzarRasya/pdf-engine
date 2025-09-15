@@ -1,3 +1,8 @@
 venv
 templates/old_code.html
+templates/base.html
 __pycache__
+text.py
+schema.json 
+report.json
+sa.py
