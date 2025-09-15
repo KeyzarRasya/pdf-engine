@@ -13,16 +13,14 @@ app.jinja_env.filters["kwh"] = format_kwh
 app.jinja_env.filters["ampm"] = format_hour
 app.jinja_env.filters["period"] = hour_to_period
 
-@app.route("/report/residential/html", methods=["POST"])
+@app.route("/report/residential/html", methods=["GET"])
 def residential_html():
-    data = request.get_json()
-    return render_template("residential_energy_report.html", **data)
+    return render_template("old_code.html")
 
 
 @app.route("/report/residential/pdf", methods=["POST"])
 def residential_pdf():
     data = request.get_json()
-    print(data)
     html_content = render_template("residential_energy_report.html", **data)
 
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp_pdf:
