@@ -1,11 +1,16 @@
 import math
 from helper.filter import num_round, format_rupiah, format_kwh, format_hour, hour_to_period
+from helper.checker import check_missing_key
 from playwright.sync_api import sync_playwright
 import tempfile
+import logging
 from flask import Flask, request, render_template, send_file, make_response
 
 app = Flask(__name__)
 storage = {}
+
+logger = logging.getLogger("gunicorn.error")
+
 
 app.jinja_env.filters["round"] = num_round
 app.jinja_env.filters["rupiah"] = format_rupiah
@@ -21,6 +26,8 @@ def residential_html():
 @app.route("/report/residential/pdf", methods=["POST"])
 def residential_pdf():
     data = request.get_json()
+    check_missing_key(data)
+    
     html_content = render_template("residential_energy_report.html", **data)
 
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp_pdf:
