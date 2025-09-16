@@ -148,7 +148,7 @@
                     margin-right: 0.1cm;
                   "></i>
 
-              {{ executive_summary.change_total_energy_percent}}%
+              {{ executive_summary.change_total_energy_percent | kwh}}%
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -398,7 +398,7 @@
           <canvas id="gaugeChart" width="400" height="200" class="w-100 h-100"></canvas>
 
           <div class="fw-bold text-213a56" style="font-size: 8.2pt">
-            {{ (source_breakdown.grid_import_kwh - source_breakdown.grid_export_kwh) | abs }} <span style="font-size: 5.3pt">kWh</span>
+            {{ (source_breakdown.grid_import_kwh - source_breakdown.grid_export_kwh) | abs | kwh }} <span style="font-size: 5.3pt">kWh</span>
             <!-- DYNAMIC  -->
           </div>
           <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm">
@@ -422,7 +422,8 @@
             {{ source_breakdown.self_sufficiency }} <span style="font-size: 5.3pt">%</span>
             <!-- DYNAMIC  -->
           </div>
-          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm">
+          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm; text-align: center;">Great progress!
+Total 
             Self-Sufficiency
           </div>
         </div>
@@ -1048,7 +1049,7 @@
           Anomalies
         </div>
         <div class="d-flex justify-content-center align-items-center border-a0cbff bg-white"
-          style="width: 6.32cm; height: 2.11cm; border-radius: 13px">
+          style="width: 7.32cm; height: 2.11cm; border-radius: 13px;  padding: 0.2cm;">
           <div class="d-flex justify-content-center align-items-center red-gradient-bg rounded-pill" style="
                 width: 1.53cm;
                 height: 1.53cm;
@@ -1065,7 +1066,7 @@
               {{ anomalies_and_opportunities.anomalies[0].related_device_or_time }}
             </div>
             <div class="fw-bold" style="
-                  font-size: 20.6pt;
+                  font-size: 16.6pt;
                   color: #dd4244;
                   padding: 0;
                   line-height: 1;
