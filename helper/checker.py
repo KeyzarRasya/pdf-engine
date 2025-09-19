@@ -29,7 +29,6 @@ required_data = {
         "solar_percentages",
         "grid_percentages",
         "battery_percentages",
-        "self_sufficiency",
     ],
 
     "executive_summary": [
