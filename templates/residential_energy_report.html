@@ -52,7 +52,7 @@
               font-size: 9pt;
               gap: 0.1cm;
             ">
-          <span class="text-213a56 fw-bold">Customer: </span> {{ customer_info.name }}
+          <span class="text-213a56 fw-bold">Customer: </span> {{ customer_info.customer_name }}
           <!-- DYNAMIC -->
         </div>
       </div>
@@ -186,7 +186,7 @@
                     transform: scaleY(1);
                     margin-right: 0.1cm;
                   "></i>
-              {{ executive_summary.change_total_cost_percent }}%
+              {{ executive_summary.change_total_cost_percent | kwh }}%
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -419,7 +419,7 @@
           <canvas id="sufficiency-chart" width="400" height="200" class="w-100 h-100"></canvas>
 
           <div class="fw-bold text-213a56" style="font-size: 8.2pt">
-            {{ source_breakdown.self_sufficiency }} <span style="font-size: 5.3pt">%</span>
+            {{ source_breakdown.self_sufficiency_percent | kwh }} <span style="font-size: 5.3pt">%</span>
             <!-- DYNAMIC  -->
           </div>
           <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm; text-align: center;">Great progress!
@@ -1482,23 +1482,27 @@ Total
 
     const ctx_3 = document.getElementById("myChart").getContext("2d");
 
-    new Chart(ctx_3, {
-      type: "bar",
-      data: {
-        labels: [
-          "00.00",
-          "03.00",
-          "06.00",
-          "09.00",
-          "12.00",
-          "15.00",
-          "18.00",
-          "21.00",
-        ],
+      new Chart(ctx_3, {
+        type: "bar",
+        data: {
+          labels: [
+            "00.00",
+            "03.00",
+            "06.00",
+            "09.00",
+            "12.00",
+            "15.00",
+            "18.00",
+            "21.00",
+          ],
         datasets: [
           {
             label: "Aktivitas",
-            data: [2, 1, 2, 4, 6, 4, 3, 3.5], // DYNAMIC
+            data: [
+              {% for value in executive_summary.hourly_energy_usage %}
+                {{ value }}{% if not loop.last %}, {% endif %}
+              {% endfor %}
+            ], // DYNAMIC
             backgroundColor: "#1d2b47",
           },
         ],
@@ -1608,14 +1612,14 @@ Total
       ],
     });
 
-    const sufficiencyValue = {{ source_breakdown.self_sufficiency }};
+    const sufficiencyValue = {{ source_breakdown.self_sufficiency_percent }};
     const sufficiency = new Chart(document.getElementById("sufficiency-chart"), {
       type: "doughnut",
       data: {
         labels: ["Low", "High"],
         datasets: [
           {
-            data: [{{source_breakdown.self_sufficiency}}, 100 - {{ source_breakdown.self_sufficiency }}], // DYNAMIC
+            data: [{{source_breakdown.self_sufficiency_percent}}, 100 - {{ source_breakdown.self_sufficiency_percent }}], // DYNAMIC
             backgroundColor: ["#ffb703", "#dee2e6"],
             borderWidth: 0,
             cutout: "55%",
