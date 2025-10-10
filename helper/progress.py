@@ -1,16 +1,16 @@
 def get_progress_summary(val):
-    """Return message and color based on change_total_energy_percent value."""
+    """Mengembalikan pesan dan warna berdasarkan nilai change_total_energy_percent."""
     if val <= -20:
-        return ("Exceptional progress!", "#198754")  # deep green
+        return ("Kemajuan luar biasa!", "#198754")  # hijau tua
     elif val <= -10:
-        return ("Great progress!", "#28a745")  # green
+        return ("Kemajuan besar!", "#28a745")  # hijau
     elif val <= -3:
-        return ("Good progress.", "#9acd32")  # yellow-green
+        return ("Kemajuan baik.", "#9acd32")  # hijau-kuning
     elif val <= 3:
-        return ("Stable performance.", "#ffc107")  # amber
+        return ("Kinerja stabil.", "#ffc107")  # kuning-amber
     elif val <= 10:
-        return ("Needs attention.", "#fd7e14")  # orange
+        return ("Perlu perhatian.", "#fd7e14")  # oranye
     elif val <= 20:
-        return ("Performance slipping.", "#dc3545")  # red
+        return ("Kinerja menurun.", "#dc3545")  # merah
     else:
-        return ("Critical inefficiency!", "#b71c1c")  # dark red
+        return ("Inefisiensi kritis!", "#b71c1c")  # merah tua
