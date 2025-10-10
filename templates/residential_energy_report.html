@@ -29,7 +29,7 @@
       <img style="width: 3.41cm; height: 0.89cm; margin-bottom: 0.6cm" src="{{url_for('static', filename='assets/img/MASTER LOGO 2.png')}}  " alt="Logo" />
       <div class="d-flex align-items-center text-a0cbff fw-bold"
         style="font-size: 24.3pt; margin-bottom: 0.3cm; height: 1.03cm">
-        Monthly Energy Insights Report
+        Laporan Wawasan Energi Bulanan
       </div>
       <div class="d-flex">
         <div class="d-flex justify-content-center align-items-center bg-a0cbff rounded-100 text-213a56 rounded-pill"
@@ -41,7 +41,7 @@
               font-size: 9pt;
               gap: 0.1cm;
             ">
-          <span class="fw-bold">Period: </span> {{ customer_info.report_period }}
+          <span class="fw-bold">Periode: </span> {{ customer_info.report_period }}
           <!-- DYNAMIC -->
         </div>
         <div class="d-flex justify-content-center align-items-center bg-white rounded-100 text-213a56 rounded-pill"
@@ -52,7 +52,7 @@
               font-size: 9pt;
               gap: 0.1cm;
             ">
-          <span class="text-213a56 fw-bold">Customer: </span> {{ customer_info.customer_name }}
+          <span class="text-213a56 fw-bold">Pelanggan: </span> {{ customer_info.customer_name }}
           <!-- DYNAMIC -->
         </div>
       </div>
@@ -99,7 +99,7 @@
                 height: 1.13cm;
                 margin-left: -0.15cm;
               ">
-            Executive Summary
+            Ringkasan Eksekutif
           </div>
         </div>
       </div>
@@ -123,7 +123,7 @@
               padding-top: 0.3cm;
             ">
           <div class="text-213a56 fw-bold" style="font-size: 9.4pt">
-            Total Energy
+            Energi Total
           </div>
           <div class="d-flex">
             <div class="d-flex justify-content-center align-items-center text-213a56 fw-semibold" style="
@@ -166,7 +166,7 @@
               padding-top: 0.3cm;
             ">
           <div class="text-213a56 fw-bold" style="font-size: 9.4pt">
-            Total Cost
+            Total Biaya
           </div>
           <div class="d-flex">
             <div class="d-flex justify-content-center align-items-center text-213a56 fw-semibold"
@@ -255,7 +255,7 @@
               height: 1.13cm;
               margin-left: -0.15cm;
             ">
-          Consumption + Sources
+          Konsumsi + Sumber
         </div>
       </div>
       <div class="bg-f3f9ff w-100" style="height: 5.4cm; margin-top: 0.5cm; border-radius: 24px">
@@ -279,7 +279,7 @@
             ">
           <div class="text-center">
             <div class="fw-bold text-213a56" style="font-size: 7.3pt">
-              Peak Hour
+              Jam Puncak
             </div>
             <div class="text-213a56" style="font-size: 5.3pt">
               {{ energy_consumption_overview.peak_hour | ampm }} | {{ energy_consumption_overview.peak_hour_kwh | kwh }} kWh
@@ -294,7 +294,7 @@
               "></div>
           <div class="text-center">
             <div class="fw-bold text-213a56" style="font-size: 7.3pt">
-              Low Hour
+              Jam Rendah
             </div>
             <div class="text-213a56" style="font-size: 5.3pt">
               {{ energy_consumption_overview.low_hour | ampm }} | {{ energy_consumption_overview.low_hour_kwh | kwh }} kWh
@@ -309,7 +309,7 @@
               "></div>
           <div class="text-center">
             <div class="fw-bold text-213a56" style="font-size: 7.3pt">
-              Trend Change
+              Perubahan Trend
             </div>
             <div class="text-213a56" style="font-size: 5.3pt">
               {{ energy_consumption_overview.usage_trend_kwh | kwh }} kWh | {{ energy_consumption_overview.usage_trend_percent | kwh }} %
@@ -318,9 +318,9 @@
           </div>
         </div>
         <div class="text-213a56 text-center mx-auto" style="width: 6.89cm; font-size: 6.3pt">
-          <span class="fw-bold">Peak usage</span> occurred at
-          <span class="fw-bold">{{ energy_consumption_overview.peak_hour | ampm }}</span>, mainly due to appliance start-up.
-          <span class="fw-bold">Lowest usage</span> was observed during
+          <span class="fw-bold">Penggunaan Puncak</span> terjadi pada
+          <span class="fw-bold">{{ energy_consumption_overview.peak_hour | ampm }}</span>, terutama disebabkan oleh penyalaan awal peralatan.
+          <span class="fw-bold">Penggunaan terendah</span> tercatat pada
           <span class="fw-bold">{{ energy_consumption_overview.low_hour | period }}.</span>
         </div>
       </div>
@@ -388,7 +388,7 @@
             margin-block: 0.5cm;
           ">
         <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.2cm">
-          Net Consumption
+          Konsumsi Bersih
         </div>
         <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
               width: 3.28cm;
@@ -404,12 +404,12 @@
             <!-- DYNAMIC  -->
           </div>
           <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm">
-            Nett consumed from the grid
+            Konsumsi Bersih dari Grid
           </div>
         </div>
 
         <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.1cm; margin-top: 0.5cm;">
-          Self Sufficiency
+          Kemandirian Energi
         </div>
         <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
               width: 3.28cm;
@@ -424,9 +424,9 @@
             {{ source_breakdown.self_sufficiency_percent | kwh }} <span style="font-size: 5.3pt">%</span>
             <!-- DYNAMIC  -->
           </div>
-          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm; text-align: center;">Great progress!
-Total 
-            Self-Sufficiency
+          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm; text-align: center;">Kemajuan yang luar biasa!
+Total
+Kemandirian Energi
           </div>
         </div>
 
@@ -467,7 +467,7 @@ Total
                 height: 1.13cm;
                 margin-left: -0.15cm;
               ">
-            Device Insights + Cost Optimization
+            Perangkat + Optimisasi Biaya
           </div>
         </div>
       </div>
@@ -482,7 +482,7 @@ Total
         <div class="flex-grow-1 d-flex">
           <div>
             <div class="fw-bold text-213a56" style="font-size: 11pt; margin-bottom: 0.7cm; margin-top: 0.3cm">
-              Devices
+              Perangkat
             </div>
 
             <div class="d-flex justify-content-center align-items-center"
@@ -497,7 +497,7 @@ Total
                 style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
               
               <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
-                <div class="text-truncate">Top Consume</div>
+                <div class="text-truncate">Konsumsi Tertinggi</div>
                 <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-5380cb mt-1 px-1 py-1 text-white"
                     style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   {{ device_insights.top_consume_name }}
@@ -515,7 +515,7 @@ Total
                 style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
               
               <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
-                <div class="text-truncate">Top Change +</div>
+                <div class="text-truncate">Perubahan Terbesar +</div>
                 <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-e58383 mt-1 px-1 py-1 text-white"
                     style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   {{ device_insights.top_change_plus_device }}
@@ -533,7 +533,7 @@ Total
                 style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
 
               <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
-                <div class="text-truncate">Top Change -</div>
+                <div class="text-truncate">Perubahan Terbesar -</div>
                 <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-896db7 mt-1 px-1 py-1 text-white"
                     style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   {{ device_insights.top_change_min_device }}
@@ -567,7 +567,7 @@ Total
           border-bottom-left-radius: 0px;
         ">
       <div class="fw-bold text-213a56" style="font-size: 9.4pt; margin-bottom: 0.2cm">
-        Cost Optimization
+        Optimisasi Biaya
       </div>
       <div class="d-flex justify-content-center align-items-center bg-white border-a0cbff" style="
             border-radius: 13px;
@@ -581,7 +581,7 @@ Total
 
         <div class="flex-grow-1 text-213a56" style="height: 2.4cm; margin-left: 0.3cm">
           <div class="fw-bold" style="font-size: 8.5pt; margin-bottom: 0.2cm">
-            Total Cost (Idr)
+            Biaya Total
           </div>
           <div style="font-size: 6.3pt; margin-bottom: 0.2cm">
             <div class="d-flex align-items-center">
@@ -591,7 +591,7 @@ Total
                     background-color: #213a56;
                     margin-right: 0.1cm;
                   "></div>
-              <div>Previous</div>
+              <div>Sebelumnya</div>
             </div>
             <div class="d-flex align-items-center">
               <div class="rounded-circle" style="
@@ -600,7 +600,7 @@ Total
                     background-color: #5380cb;
                     margin-right: 0.1cm;
                   "></div>
-              <div>Current</div>
+              <div>Saat ini</div>
             </div>
           </div>
           <div class="text-213a56" style="
@@ -609,7 +609,7 @@ Total
                 padding: 0.2cm;
                 border-radius: 9px;
               ">
-            <span class="fw-bold">Change: </span> Rp.{{ cost_optimization.cost_change_idr | rupiah }}
+            <span class="fw-bold">Perubahan: </span> Rp.{{ cost_optimization.cost_change_idr | rupiah }}
             <!-- DYNAMIC  -->
           </div>
         </div>
@@ -622,7 +622,7 @@ Total
         <img class="position-absolute" style="width: 0.76cm; height: 0.76cm; top: 0.13cm; left: 0.2cm"
           src="{{ url_for('static', filename='assets/img/green_lamp.png') }} " />
         <div class="fw-bold text-213a56" style="font-size: 8.7pt; padding-left: 0.6cm; margin-top: 0.2cm">
-          Recommendation
+          Rekomendasi
         </div>
         <div>
           <ul style="
@@ -646,7 +646,7 @@ Total
               width: fit-content;
               margin-bottom: 0.2cm;
             ">
-          <span class="fw-bold">Suggested Additional Savings:</span> Rp.{{ cost_optimization.suggested_additional_savings_idr | rupiah }}
+          <span class="fw-bold">Saran Penghematan Tambahan:</span> Rp.{{ cost_optimization.suggested_additional_savings_idr | rupiah }}
           <!-- DYNAMIC  -->
         </div>
       </div>
@@ -666,7 +666,7 @@ Total
               padding-top: 0.4cm;
             ">
           <div class="fw-bold" style="font-size: 9.4pt; margin-bottom: 0.2cm">
-            Solar Battery Performance
+            Performa Baterai Solar
           </div>
           <!-- solar util -->
           <div class="d-flex" style="margin-bottom: 0.3cm">
@@ -681,7 +681,7 @@ Total
                     margin-top: 0.2cm;
                     margin-bottom: 0.1cm;
                   ">
-                Solar Utilization
+                Pemanfaatan Solar
               </div>
               <div class="d-flex justify-content-center align-items-center bg-white" style="
                     width: 1.9cm;
@@ -704,7 +704,7 @@ Total
                     margin-top: 0.2cm;
                     margin-bottom: 0.1cm;
                   ">
-                Battery Efficiency
+                Efisiensi Baterai
               </div>
               <div class="d-flex justify-content-center align-items-center bg-white" style="
                     width: 1.9cm;
@@ -717,10 +717,10 @@ Total
               </div>
             </div>
             <div class="d-flex flex-column justify-content-between" style="width: 3.4cm; height: 2.73cm">
-              <div class="d-flex justify-content-center align-items-center border-5380cb w-100"
+              <div class="d-flex justify-content-around align-items-center border-5380cb w-100"
                 style="height: 48px; border-radius: 9px">
                 <div class="fw-bold text-213a56 me-3" style="font-size: 6.6pt">
-                  Battery Cycles
+                  Siklus Baterai
                 </div>
                 <div class="d-flex justify-content-center align-items-center position-relative"
                   style="width: 0.92cm; height: 0.92cm">
@@ -732,15 +732,15 @@ Total
                 </div>
               </div>
 
-              <div class="d-flex justify-content-center align-items-center border-5380cb w-100"
+              <div class="d-flex justify-content-around align-items-center border-5380cb w-100"
                 style="height: 1.26cm; border-radius: 9px">
-                <div class="d-flex justify-content-center align-items-center" style="gap: 0.1cm">
+                
                   <div class="d-flex flex-column">
                     <div class="fw-bold text-213a56" style="font-size: 6.5pt">
-                      Solar Missed
+                      Energi Surya
                     </div>
                     <div class="fw-bold text-213a56" style="font-size: 6.5pt">
-                      Self Consumption
+                      Terlewatkan
                     </div>
                   </div>
 
@@ -767,7 +767,6 @@ Total
                       <div style="font-size: 5pt; margin-top: -1px; font-weight: bold;">kWh</div>
                     </div>
                   </div>
-                </div>
               </div>
             </div>
           </div>
@@ -778,7 +777,7 @@ Total
                 border-radius: 11px;
                 padding-inline: 0.4cm;
               ">
-            <div class="fw-bold" style="font-size: 8.7pt">Performance</div>
+            <div class="fw-bold" style="font-size: 8.7pt">Performa</div>
             <div class="text-213a56" style="font-size: 7.5pt">
               {{ solar_battery_performance.performance_text }}
             </div>
@@ -793,16 +792,16 @@ Total
               padding-right: 0.5cm;
             ">
           <div class="fw-bold text-213a56" style="font-size: 9.4pt; margin-bottom: 0.3cm">
-            Progress Trends
+            Tren Progress
           </div>
           <div class="d-flex justify-content-between" style="margin-bottom: 0.4cm; gap: 0.2cm">
             <div class="border-5380cb d-flex flex-column justify-content-center align-items-center"
               style="width: 2.24cm; height: 3.12cm; border-radius: 9px">
               <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
-                Power Usage
+                Penggunaan Daya
               </div>
               <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
-                Current vs Last Period
+                Saat ini vs Sebelumnya
               </div>
               <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
                 style="width: 1.9cm; height: 1.9cm">
@@ -812,10 +811,10 @@ Total
             <div class="border-5380cb d-flex flex-column justify-content-center align-items-center"
               style="width: 2.24cm; height: 3.12cm; border-radius: 9px">
               <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
-                Solar Generation
+                Produksi Solar
               </div>
               <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
-                Current vs Last Period
+                Saat ini vs Sebelumnya
               </div>
               <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
                 style="width: 1.9cm; height: 1.9cm">
@@ -825,10 +824,10 @@ Total
             <div class="border-5380cb d-flex flex-column justify-content-center align-items-center"
               style="width: 2.24cm; height: 3.12cm; border-radius: 9px">
               <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
-                Battery Usage
+                Baterai
               </div>
               <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
-                Current vs Last Period
+                Saat ini vs Sebelumnya
               </div>
               <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
                 style="width: 1.9cm; height: 1.9cm">
@@ -843,7 +842,7 @@ Total
                 border-radius: 11px;
                 padding-inline: 0.4cm;
               ">
-            <div class="fw-bold" style="font-size: 8.7pt">Performance</div>
+            <div class="fw-bold" style="font-size: 8.7pt">Performa</div>
             <div class="text-213a56" style="font-size: 7.5pt">
               {{ progress_trends.trend_text }}
             </div>
@@ -880,7 +879,7 @@ Total
                   height: 1.13cm;
                   margin-left: -0.15cm;
                 ">
-              Solar & Battery + Trends
+              Energi Surya & Baterai + Tren
             </div>
           </div>
         </div>
@@ -938,7 +937,7 @@ Total
                 height: 1.13cm;
                 margin-left: -0.15cm;
               ">
-            Environmental Impact
+            Dampak Lingkungan
           </div>
         </div>
       </div>
@@ -953,7 +952,7 @@ Total
             padding-right: 0.05cm;
           ">
         <div class="d-flex align-items-center w-100 h-100 blue-gradient-bg border-a0cbff"
-          style="border-radius: 9px; padding-left: 0.3cm; line-height: 0">
+          style="border-radius: 9px; padding: 0.3cm; line-height: 0">
           <img src="{{ url_for('static', filename='assets/img/cloud.png') }} " style="
                 width: 3.5cm;
                 height: 3.11cm;
@@ -963,7 +962,7 @@ Total
                 margin-right: 0.3cm;
               " />
           <div class="d-flex flex-column h-100 justify-content-center fw-bold text-213a56" style="gap: 0.7cm">
-            <div style="font-size: 9.2pt">CO2 Avoided</div>
+            <div style="font-size: 9.2pt">CO2 Terhindari</div>
             <div style="font-size: 23.1pt">
               {{ environmental_impact.co2_avoided_kg | round }}
               <!-- DYNAMIC --><span style="font-size: 10.8pt">kg</span>
@@ -985,7 +984,7 @@ Total
       <div class="d-flex flex-column justify-content-center align-items-center yellow-gradient-bg h-100 border-ffa824"
         style="width: 4.59cm; border-radius: 9px; margin-right: 0.4cm">
         <div class="fw-bold text-213a56 text-center" style="font-size: 9.2pt; line-height: 1; margin-inline: 0.5cm">
-          Equivalent to Not Driving Car for
+          Setara dengan Tidak Mengemudi Mobil Selama
         </div>
         <img src="{{ url_for('static', filename='assets/img/car.png') }} " style="width: 2.97cm; height: 2.78cm; margin-bottom: 0.2cm" />
         <div class="fw-bold text-213a56" style="font-size: 23.1pt">
@@ -996,7 +995,7 @@ Total
       <div class="d-flex flex-column justify-content-center align-items-center progress-gradient-bg h-100 border-5ab69e"
         style="width: 4.59cm; border-radius: 9px">
         <div class="fw-bold text-213a56 text-center" style="font-size: 9.2pt; line-height: 1; margin-inline: 0.5cm">
-          Equivalent trees planted
+          Setara dengan Jumlah Pohon yang Ditanam
         </div>
         <img src="{{ url_for('static', filename='assets/img/tree.png') }} " style="width: 2.97cm; height: 2.78cm; margin-bottom: 0.2cm" />
         <div class="fw-bold text-213a56" style="font-size: 23.1pt">
@@ -1037,18 +1036,18 @@ Total
               line-height: 1;
               margin-left: -0.15cm;
             ">
-          Anomalies and Opportunities
+          Anomali dan Peluang
         </div>
       </div>
       <div class="d-flex flex-column bg-e9f1ff" style="
             border-radius: 23px;
             height: 3.74cm;
             margin-right: 0.3cm;
-            padding-left: 0.6cm;
+            padding: 0.6cm;
             padding-top: 0.5cm;
           ">
         <div class="text-213a56 fw-bold" style="font-size: 9.4pt; margin-bottom: 0.2cm; line-height: 1">
-          Anomalies
+          Anomali
         </div>
         <div class="d-flex justify-content-center align-items-center border-a0cbff bg-white"
           style="width: 7.32cm; height: 2.11cm; border-radius: 13px;  padding: 0.2cm;">
@@ -1089,7 +1088,7 @@ Total
           border-radius: 24px;
         ">
       <div class="text-213a56 fw-bold" style="font-size: 9.4pt; margin-bottom: 0.2cm; line-height: 1">
-        Opportunities
+        Peluang
       </div>
       <div class="d-flex justify-content-center align-items-center border-a0cbff bg-white" style="
             height: 2.82cm;
@@ -1120,7 +1119,7 @@ Total
                 width: fit-content;
                 margin-bottom: 0.2cm;
               ">
-            <span class="fw-bold">Potential Savings: </span> {{ anomalies_and_opportunities.opportunity.potential_savings_kwh | kwh}} kWh
+            <span class="fw-bold">Potensi Penghematan: </span> {{ anomalies_and_opportunities.opportunity.potential_savings_kwh | kwh}} kWh
             <!-- DYNAMIC -->
           </div>
           <div class="d-flex align-items-center text-213a56" style="
@@ -1132,7 +1131,7 @@ Total
                 border-radius: 6px;
                 width: fit-content;
               ">
-            <span class="fw-bold">Potential Cost Savings: </span> Rp.{{ anomalies_and_opportunities.opportunity.potential_savings_idr | rupiah }}
+            <span class="fw-bold">Potensi Penghematan Biaya: </span> Rp.{{ anomalies_and_opportunities.opportunity.potential_savings_idr | rupiah }}
             <!-- DYNAMIC -->
           </div>
         </div>
