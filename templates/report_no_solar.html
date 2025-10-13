@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Document</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+  rel="stylesheet" />
+  <base href="http://0.0.0.0:8000/">
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }} " />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <header class="header-gradient-bg text-white position-relative" style="
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        margin-bottom: 0.4cm;
+        padding-left: 1.3cm;
+        padding-top: 1.1cm;
+        overflow: hidden;
+      ">
+    <div style="padding-bottom: 0.8cm" class="z-1 position-relative">
+      <img style="width: 3.41cm; height: 0.89cm; margin-bottom: 0.6cm" src="{{url_for('static', filename='assets/img/MASTER LOGO 2.png')}}  " alt="Logo" />
+      <div class="d-flex align-items-center text-a0cbff fw-bold"
+        style="font-size: 24.3pt; margin-bottom: 0.3cm; height: 1.03cm">
+        Laporan Wawasan Energi Bulanan
+      </div>
+      <div class="d-flex">
+        <div class="d-flex justify-content-center align-items-center bg-a0cbff rounded-100 text-213a56 rounded-pill"
+          style="
+              height: 0.75cm;
+              padding-block: 0.2cm;
+              padding-inline: 0.3cm;
+              margin-right: 0.7cm;
+              font-size: 9pt;
+              gap: 0.1cm;
+            ">
+          <span class="fw-bold">Periode: </span> {{ customer_info.report_period }}
+          <!-- DYNAMIC -->
+        </div>
+        <div class="d-flex justify-content-center align-items-center bg-white rounded-100 text-213a56 rounded-pill"
+          style="
+              height: 0.75cm;
+              padding-block: 0.2cm;
+              padding-inline: 0.3cm;
+              font-size: 9pt;
+              gap: 0.1cm;
+            ">
+          <span class="text-213a56 fw-bold">Pelanggan: </span> {{ customer_info.customer_name }}
+          <!-- DYNAMIC -->
+        </div>
+      </div>
+    </div>
+
+    <img src="{{ url_for('static', filename='assets/img/header_right.png') }} " alt="header_right" style="width: 4.22cm; height: 5.14cm; margin-right: 1cm"
+      class="position-absolute end-0 bottom-0 z-1" />
+    <img src="{{ url_for('static', filename='assets/img/header_background.png') }} " alt="header_background" style="object-fit: cover"
+      class="position-absolute bottom-0 start-0 w-100 z-0" />
+  </header>
+  <!-- 01 Executive Summary -->
+  <section class="d-flex flex-column align-items-center" style="margin-inline: 1.4cm; margin-bottom: 0.5cm; margin-top: 1.5cm;">
+    <div class="d-flex position-relative bg-f3f7f9 bg-white" style="width: 18.17cm">
+      <div class="bg-f3f7f9" style="
+            width: 7.2cm;
+            border-bottom-left-radius: 31px;
+            border-top-left-radius: 31px;
+            border-top-right-radius: 31px;
+          ">
+        <div class="d-flex bg-white" style="
+              width: 7.2cm;
+              padding-right: 0.5cm;
+              padding-left: 0.1cm;
+              padding-block: 0.4cm;
+              border-radius: 31px;
+              z-index: 1;
+            ">
+          <div class="d-flex justify-content-center align-items-center rounded-pill bg-5380cb fw-bold text-white" style="
+                padding: 0.3cm;
+                font-size: 13.3pt;
+                border-radius: 500px;
+                width: 1.13cm;
+                height: 1.13cm;
+              ">
+            01
+          </div>
+          <div class="d-flex justify-content-center align-items-center bg-5380cb fw-bold text-white" style="
+                padding-left: 0.5cm;
+                padding-right: 0.4cm;
+                padding-block: 0.3cm;
+                font-size: 13.3pt;
+                border-radius: 37px;
+                width: 5.54cm;
+                height: 1.13cm;
+                margin-left: -0.15cm;
+              ">
+            Ringkasan Eksekutif
+          </div>
+        </div>
+      </div>
+      <div class="position-absolute d-flex bg-f3f7f9 right-0 end-0" style="
+            width: 10.96cm;
+            padding-top: 0.3cm;
+            z-index: 1;
+            padding-left: 0.4cm;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            ">
+            <div class="d-flex align-items-center" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 1.79cm; padding-top: 0.3cm;">
+                <div class="d-flex flex-column align-items-center border-e58383 rounded-circle"
+                    style="width: 1.5cm; height: 1.5cm; outline: 2px solid #5380cb">
+                    <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.1cm" src="{{ url_for('static', filename='assets/img/grid.png') }} " />
+                    <div style="font-size: 5.3pt; color: #896db7; line-height: 1">
+                    {{ source_breakdown.grid_export_kwh | round | kwh }} kWh
+                    <!-- DYNAMIC  -->
+                    </div>
+                    <div style="font-size: 5.3pt; color: #3267c0">
+                    {{ source_breakdown.grid_import_kwh | round | kwh }} kWh
+                    <!-- DYNAMIC  -->
+                    </div>
+                </div>
+                <img src="{{ url_for('static', filename='assets/img/line-nosolar2.png') }} " style="width: 4.8cm; height: 2.5cm;" />
+                <div class="d-flex flex-column align-items-center border-e58383 rounded-circle"
+                    style="width: 1.5cm; height: 1.5cm; outline: 2px solid #e58383">
+                    <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.2cm" src="{{ url_for('static', filename='assets/img/home.png') }} " />
+                    <div class="text-213a56" style="font-size: 5.3pt">
+                    {{ (source_breakdown.solar_to_home_kwh + source_breakdown.grid_export_kwh + source_breakdown.battery_discharge_kwh) | round | kwh }} kWh
+                    <!-- DYNAMIC  -->
+                    </div>
+                </div>
+            </div>
+      </div>
+    </div>
+    
+    </div>
+    <div class="bg-f3f7f9" style="
+          height: 5cm;
+          width: 18.17cm;
+          border-top-left-radius: 23px;
+          border-bottom-left-radius: 23px;
+          border-bottom-right-radius: 23px;
+          padding-top: 0.5cm;
+          padding-left: 0.7cm;
+          padding-right: 0.8cm;
+          display: flex;
+        "> 
+        <!-- 1.84 +  2.95 -->
+        <div class="d-flex" style="height: 4cm; width: 4.5cm; justify-content: space-around; flex-direction: column;">
+            <div class="bg-white" style="height: 1.79cm;width: 4.5cm; border-radius: 13px; border-color: #a0cbff;border-width: 1px; border-style: solid; margin-right: 0.4cm; padding-left: 0.3cm;padding-top: 0.3cm;">
+                <div class="text-213a56 fw-bold" style="font-size: 9.4pt">
+                    Energi Total
+                </div>
+                <div class="d-flex">
+                    <div class="d-flex justify-content-center align-items-center text-213a56 fw-semibold" style="
+                        font-size: 11.7pt;
+                        height: 0.66cm;
+                        margin-right: 0.1cm;
+                        white-space: nowrap;
+                        ">
+                    {{ executive_summary.current_total_energy_kwh | kwh }} kWh
+                    <!-- DYNAMIC  -->
+                    </div>
+                    <div class="d-flex justify-content-center align-items-center text-213a56 fw-normal" style="
+                        font-size: 8pt;
+                        margin-top: 0.1cm;
+                        height: 0.28cm;
+                        margin-left: 0.1cm;
+                        ">
+                    <i class="fa-solid {{ 'fa-up-long' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else 'fa-down-long' }}" style="
+                            font-size: 14px;
+                            color: {{ '#e74c3c' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else '#62cb35' }};
+                            transform: scaleY(1);
+                            margin-right: 0.1cm;
+                        "></i>
+
+                    {{ executive_summary.change_total_energy_percent | kwh}}%
+                    <!-- DYNAMIC  -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white" style="height: 1.79cm;width: 4.5cm; border-radius: 13px; border-color: #a0cbff;border-width: 1px; border-style: solid; margin-right: 0.4cm; padding-left: 0.3cm;padding-top: 0.3cm;">
+                <div class="text-213a56 fw-bold" style="font-size: 9.4pt">
+                    Total Biaya
+                </div>
+                <div class="d-flex">
+                    <div class="d-flex justify-content-center align-items-center text-213a56 fw-semibold"
+                    style="font-size: 11.7pt; height: 0.66cm; white-space: nowrap">
+                    Rp.{{ executive_summary.current_total_cost_idr | rupiah }}
+                    </div>
+                    <div class="d-flex justify-content-center align-items-center text-213a56 fw-normal" style="
+                        font-size: 8pt;
+                        margin-top: 0.1cm;
+                        height: 0.28cm;
+                        margin-left: 0.15cm;
+                        ">
+                    <i class="fa-solid {{ 'fa-up-long' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else 'fa-down-long' }}" style="
+                            font-size: 14px;
+                            color: {{ '#e74c3c' if (executive_summary.current_total_cost_idr - executive_summary.previous_total_cost_idr) > 0 else '#62cb35' }};
+                            transform: scaleY(1);
+                            margin-right: 0.1cm;
+                        "></i>
+                    {{ executive_summary.change_total_cost_percent | kwh }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="d-flex align-items-center w-full progress-gradient-bg" style="
+            height: 4cm;
+            width: 12.085cm;
+            border-radius: 11px;
+            border-width: 1px;
+            border-style: solid;
+            border-color: #5ab69e;
+            margin-left: 0.5cm;
+          ">
+        <div class="d-flex justify-content-center align-items-center bg-f3f7f9" style="
+              width: 2.55cm;
+              height: 2.55cm;
+              border-radius: 50%;
+              padding: 0.2cm;
+              margin-inline: 0.5cm;
+            ">
+          <div id="circle-container" style="position: relative; width: 2.21cm; height: 2.21cm"></div>
+        </div>
+        <div class="d-flex flex-column justify-content-center" style="margin-right: 0.4cm">
+          {% set message, color = get_progress_summary(executive_summary.change_total_energy_percent) %}
+          <div class="fw-bold text-213a56"
+              style="margin-bottom: 0.2cm; height: 0.62cm; font-size: 15.1pt;">
+            {{ message }}
+          </div>
+          <div class="text-213a56" style="font-size: 10.6pt">
+            {{ executive_summary.highlight_text }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 02 Consumption + Sources -->
+  <!-- <section class="d-flex justify-content-center" style="margin-inline: 1.4cm; margin-bottom: 0.5cm">
+    <div class="d-flex flex-column align-items-center">
+      <div class="d-flex">
+        <div class="d-flex justify-content-center align-items-center rounded-pill bg-5380cb fw-bold text-white" style="
+              padding: 0.3cm;
+              font-size: 13.3pt;
+              border-radius: 500px;
+              width: 1.13cm;
+              height: 1.13cm;
+              margin-left: 0.1cm;
+            ">
+          02
+        </div>
+        <div class="d-flex justify-content-center align-items-center bg-5380cb fw-bold text-white" style="
+              padding-inline: 0.5cm;
+              padding-block: 0.3cm;
+              font-size: 13.3pt;
+              border-radius: 37px;
+              margin-right: 0.1cm;
+              height: 1.13cm;
+              margin-left: -0.15cm;
+            ">
+          Konsumsi + Sumber
+        </div>
+      </div>
+      <div class="bg-f3f9ff w-100" style="height: 5.4cm; margin-top: 0.5cm; border-radius: 24px">
+        <div style="
+              height: 2.86cm;
+              margin-bottom: 0.1cm;
+              margin-left: 0.4cm;
+              margin-right: 0.3cm;
+              margin-top: 0.2cm;
+            ">
+          <div style="width: 7.09cm; height: 2.86cm; position: relative;">
+            <canvas id="myChart" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
+          </div>
+        </div>
+        <div class="d-flex justify-content-center align-items-center" style="
+              background-color: #8abcf3;
+              height: 1.01cm;
+              margin-bottom: 0.2cm;
+              margin-inline: 0.5cm;
+              border-radius: 9px;
+            ">
+          <div class="text-center">
+            <div class="fw-bold text-213a56" style="font-size: 7.3pt">
+              Jam Puncak
+            </div>
+            <div class="text-213a56" style="font-size: 5.3pt">
+              {{ energy_consumption_overview.peak_hour | ampm }} | {{ energy_consumption_overview.peak_hour_kwh | kwh }} kWh
+            </div>
+          </div>
+          <div style="
+                width: 1px;
+                height: 0.8cm;
+                background-color: #82b4f1;
+                margin-inline: 0.2cm;
+              "></div>
+          <div class="text-center">
+            <div class="fw-bold text-213a56" style="font-size: 7.3pt">
+              Jam Rendah
+            </div>
+            <div class="text-213a56" style="font-size: 5.3pt">
+              {{ energy_consumption_overview.low_hour | ampm }} | {{ energy_consumption_overview.low_hour_kwh | kwh }} kWh
+            </div>
+          </div>
+          <div style="
+                width: 1px;
+                height: 0.8cm;
+                background-color: #82b4f1;
+                margin-inline: 0.2cm;
+              "></div>
+          <div class="text-center">
+            <div class="fw-bold text-213a56" style="font-size: 7.3pt">
+              Perubahan Trend
+            </div>
+            <div class="text-213a56" style="font-size: 5.3pt">
+              {{ energy_consumption_overview.usage_trend_kwh | kwh }} kWh | {{ energy_consumption_overview.usage_trend_percent | kwh }} %
+            </div>
+          </div>
+        </div>
+        <div class="text-213a56 text-center mx-auto" style="width: 6.89cm; font-size: 6.3pt">
+          <span class="fw-bold">Penggunaan Puncak</span> terjadi pada
+          <span class="fw-bold">{{ energy_consumption_overview.peak_hour | ampm }}</span>, terutama disebabkan oleh penyalaan awal peralatan.
+          <span class="fw-bold">Penggunaan terendah</span> tercatat pada
+          <span class="fw-bold">{{ energy_consumption_overview.low_hour | period }}.</span>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex bg-f3f9ff" style="
+          width: 10cm;
+          height: 7.04cm;
+          border-radius: 24px;
+          margin-left: 0.4cm;
+        ">
+      <div class="d-flex flex-column justify-content-center align-items-center h-100" style="width: 6cm">
+        <div class="d-flex flex-column align-items-center border-ffa824 rounded-circle"
+          style="width: 1.42cm; height: 1.42cm; outline: 2px solid #ffa824">
+          <img style="width: 0.66cm; height: 0.69cm; margin-top: 0.1cm" src="{{ url_for('static', filename='assets/img/solar.png') }} " />
+          <div class="text-213a56" style="font-size: 5.3pt">
+            {{ source_breakdown.solar_to_home_kwh | round | kwh }} kWh
+            
+          </div>
+        </div>
+        <div class="d-flex align-items-center">
+          <div class="d-flex flex-column align-items-center border-e58383 rounded-circle"
+            style="width: 1.42cm; height: 1.42cm; outline: 2px solid #5380cb">
+            <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.1cm" src="{{ url_for('static', filename='assets/img/grid.png') }} " />
+            <div style="font-size: 5.3pt; color: #896db7; line-height: 1">
+              {{ source_breakdown.grid_export_kwh | round | kwh }} kWh
+              
+            </div>
+            <div style="font-size: 5.3pt; color: #3267c0">
+              {{ source_breakdown.grid_import_kwh | round | kwh }} kWh
+            </div>
+          </div>
+          <img src="{{ url_for('static', filename='assets/img/line.png') }} " style="width: 2.5cm; height: 2.5cm" />
+          <div class="d-flex flex-column align-items-center border-e58383 rounded-circle"
+            style="width: 1.42cm; height: 1.42cm; outline: 2px solid #e58383">
+            <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.2cm" src="{{ url_for('static', filename='assets/img/home.png') }} " />
+            <div class="text-213a56" style="font-size: 5.3pt">
+              {{ (source_breakdown.solar_to_home_kwh + source_breakdown.grid_export_kwh + source_breakdown.battery_discharge_kwh) | round | kwh }} kWh
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-column align-items-center border-e58383 rounded-circle"
+          style="width: 1.42cm; height: 1.42cm; outline: 2px solid #e58383">
+          <img style="
+                width: 0.5cm;
+                height: 0.48cm;
+                margin-top: 0.1cm;
+                margin-bottom: 0.1cm;
+              " src="{{ url_for('static', filename='assets/img/battery.png') }}" />
+          <div style="font-size: 5.3pt; color: #e58383; line-height: 1">
+            {{ source_breakdown.battery_charge_kwh | kwh}} kWh
+          </div>
+          <div style="font-size: 5.3pt; color: #30ba95">
+            {{ source_breakdown.battery_discharge_kwh | kwh}} kWh
+          </div>
+        </div>
+      </div>
+      <div class="" style="
+            width: 4.1cm;
+            border-left: 1px solid #82b4f1;
+            padding-left: 0.3cm;
+            margin-block: 0.5cm;
+          ">
+        <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.2cm">
+          Konsumsi Bersih
+        </div>
+        <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
+              width: 3.28cm;
+              height: 2.16cm;
+              border-radius: 13px;
+              padding-inline: 0.4cm;
+              padding-top: 0.2cm;
+            ">
+          <canvas id="gaugeChart" width="400" height="200" class="w-100 h-100"></canvas>
+
+          <div class="fw-bold text-213a56" style="font-size: 8.2pt">
+            {{ (source_breakdown.grid_import_kwh - source_breakdown.grid_export_kwh) | abs | kwh }} <span style="font-size: 5.3pt">kWh</span>
+          </div>
+          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm">
+            Konsumsi Bersih dari Grid
+          </div>
+        </div>
+
+        <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.1cm; margin-top: 0.5cm;">
+          Kemandirian Energi
+        </div>
+        <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
+              width: 3.28cm;
+              height: 2.16cm;
+              border-radius: 13px;
+              padding-inline: 0.4cm;
+              padding-top: 0.2cm;
+            ">
+          <canvas id="sufficiency-chart" width="400" height="200" class="w-100 h-100"></canvas>
+
+          <div class="fw-bold text-213a56" style="font-size: 8.2pt">
+            {{ source_breakdown.self_sufficiency_percent | kwh }} <span style="font-size: 5.3pt">%</span>
+          </div>
+          <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm; text-align: center;">Kemajuan yang luar biasa!
+Total
+Kemandirian Energi
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section> -->
+
+  <!-- 03  Device Insights + Cost Optimization-->
+  <section class="d-flex justify-content-center" style="margin-top: 2cm;">
+    <div class="d-flex flex-column">
+      <div class="bg-e9f1ff" style="
+            border-bottom-left-radius: 31px;
+            border-top-left-radius: 31px;
+            border-top-right-radius: 31px;
+          ">
+        <div class="d-flex bg-white" style="
+              padding-right: 0.5cm;
+              padding-left: 0.1cm;
+              padding-bottom: 0.4cm;
+              padding-top: 0.1cm;
+              border-radius: 31px;
+              z-index: 1;
+            ">
+          <div class="d-flex justify-content-center align-items-center rounded-pill bg-5380cb fw-bold text-white" style="
+                padding: 0.3cm;
+                font-size: 13.3pt;
+                border-radius: 500px;
+                width: 1.13cm;
+                height: 1.13cm;
+              ">
+            02
+          </div>
+          <div class="d-flex justify-content-center align-items-center bg-5380cb fw-bold text-white" style="
+                padding-left: 0.5cm;
+                padding-right: 0.4cm;
+                padding-block: 0.3cm;
+                font-size: 13.3pt;
+                border-radius: 37px;
+                height: 1.13cm;
+                margin-left: -0.15cm;
+              ">
+            Perangkat + Optimisasi Biaya
+          </div>
+        </div>
+      </div>
+      <div class="d-flex bg-e9f1ff" style="
+            border-radius: 24px;
+            border-top-right-radius: 0px;
+            border-bottom-right-radius: 0px;
+            width: 10.6cm;
+            height: 7.24cm;
+            padding-left: 0.5cm;
+          ">
+        <div class="flex-grow-1 d-flex">
+          <div>
+            <div class="fw-bold text-213a56" style="font-size: 11pt; margin-bottom: 0.7cm; margin-top: 0.3cm">
+              Perangkat
+            </div>
+
+            <div class="d-flex justify-content-center align-items-center"
+              style="width: 5.59cm; height: 4.64cm; margin-right: 0.3cm">
+              <canvas id="myPieChart" width="559" height="464" style="width: 100%; height: 100%"></canvas>
+            </div>
+          </div>
+          <div class="d-flex flex-column justify-content-center" style="width: cm">
+
+            <!-- Top Consume -->
+            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
+                style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
+              
+              <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
+                <div class="text-truncate">Konsumsi Tertinggi</div>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-5380cb mt-1 px-1 py-1 text-white"
+                    style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  {{ device_insights.top_consume_name }}
+                </div>
+              </div>
+
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle flex-shrink-0"
+                  style="width: 1.48cm; height: 1.48cm;">
+                <div id="blue-circle" style="width: 1.28cm; height: 1.28cm;"></div>
+              </div>
+            </div>
+
+            <!-- Top Change + -->
+            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
+                style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
+              
+              <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
+                <div class="text-truncate">Perubahan Terbesar +</div>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-e58383 mt-1 px-1 py-1 text-white"
+                    style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  {{ device_insights.top_change_plus_device }}
+                </div>
+              </div>
+
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle flex-shrink-0"
+                  style="width: 1.48cm; height: 1.48cm;">
+                <div id="lampu-circle" style="width: 1.28cm; height: 1.28cm;"></div>
+              </div>
+            </div>
+            
+            <!-- Top Change - -->
+            <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
+                style="min-height: 1.93cm; border-radius: 9px; margin-bottom: 0.4cm; padding: 0.2cm;">
+
+              <div class="fw-bold text-213a56 d-flex flex-column" style="font-size: 5.8pt; flex: 1; min-width: 0;">
+                <div class="text-truncate">Perubahan Terbesar -</div>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-pill bg-896db7 mt-1 px-1 py-1 text-white"
+                    style="font-size: 4.8pt; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  {{ device_insights.top_change_min_device }}
+                </div>
+              </div>
+
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle flex-shrink-0"
+                  style="width: 1.48cm; height: 1.48cm;">
+                <div id="kulkas-circle" style="width: 1.28cm; height: 1.28cm;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="
+              width: 1px;
+              background-color: #82b4f1;
+              height: auto;
+              margin-bottom: 0.4cm;
+            "></div>
+      </div>
+    </div>
+    <div class="bg-e9f1ff" style="
+          width: 7.63cm;
+          padding-left: 0.4cm;
+          padding-top: 0.4cm;
+          padding-right: 0.6cm;
+          padding-bottom: 0.4cm;
+          border-radius: 24px;
+          border-bottom-right-radius: 0px;
+          border-bottom-left-radius: 0px;
+        ">
+      <div class="fw-bold text-213a56" style="font-size: 9.4pt; margin-bottom: 0.2cm">
+        Optimisasi Biaya
+      </div>
+      <div class="d-flex justify-content-center align-items-center bg-white border-a0cbff" style="
+            border-radius: 13px;
+            height: 2.81cm;
+            margin-bottom: 0.2cm;
+            padding-right: 0.3cm;
+            padding-left: 0.2cm;
+          ">
+        <canvas width="2000" height="1450" id="roundedBarChart"
+          style="width: 3.19cm; height: 2.4cm; margin-top: 0.25cm"></canvas>
+
+        <div class="flex-grow-1 text-213a56" style="height: 2.4cm; margin-left: 0.3cm">
+          <div class="fw-bold" style="font-size: 8.5pt; margin-bottom: 0.2cm">
+            Biaya Total
+          </div>
+          <div style="font-size: 6.3pt; margin-bottom: 0.2cm">
+            <div class="d-flex align-items-center">
+              <div class="rounded-circle" style="
+                    width: 0.21cm;
+                    height: 0.21cm;
+                    background-color: #213a56;
+                    margin-right: 0.1cm;
+                  "></div>
+              <div>Sebelumnya</div>
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="rounded-circle" style="
+                    width: 0.21cm;
+                    height: 0.21cm;
+                    background-color: #5380cb;
+                    margin-right: 0.1cm;
+                  "></div>
+              <div>Saat ini</div>
+            </div>
+          </div>
+          <div class="text-213a56" style="
+                font-size: 6.3pt;
+                background-color: #7ed957;
+                padding: 0.2cm;
+                border-radius: 9px;
+              ">
+            <span class="fw-bold">Perubahan: </span> Rp.{{ cost_optimization.cost_change_idr | rupiah }}
+            <!-- DYNAMIC  -->
+          </div>
+        </div>
+      </div>
+      <div class="text-213a56" style="font-size: 7.5pt; margin-bottom: 0.4cm">
+        {{ device_insights.device_insight_text }}
+      </div>
+      <div class="position-relative d-flex flex-column justify-content-center progress-gradient-bg border-5ab69e"
+        style="border-radius: 11px; padding-inline: 0.3cm">
+        <img class="position-absolute" style="width: 0.76cm; height: 0.76cm; top: 0.13cm; left: 0.2cm"
+          src="{{ url_for('static', filename='assets/img/green_lamp.png') }} " />
+        <div class="fw-bold text-213a56" style="font-size: 8.7pt; padding-left: 0.6cm; margin-top: 0.2cm">
+          Rekomendasi
+        </div>
+        <div>
+          <ul style="
+                font-size: 6.5pt;
+                margin: 0;
+                padding: 0;
+                padding-left: 1cm;
+                margin-bottom: 0.2cm;
+              " class="">
+            {% for rec in cost_optimization.recommendations %}
+                <li>{{ rec }}</li>
+            {% endfor %}
+
+          </ul>
+        </div>
+        <div class="fw-semibold text-213a56" style="
+              font-size: 6.3pt;
+              background-color: #7ed957;
+              padding: 0.18cm;
+              border-radius: 6px;
+              width: fit-content;
+              margin-bottom: 0.2cm;
+            ">
+          <span class="fw-bold">Saran Penghematan Tambahan:</span> Rp.{{ cost_optimization.suggested_additional_savings_idr | rupiah }}
+          <!-- DYNAMIC  -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Solar & Battery + Trends -->
+  <!-- <section class="d-flex justify-content-center" style="margin-bottom: 0cm; page-break-before: always; padding-top: 1.5cm;">
+    <div class="d-flex position-relative">
+      <div class="d-flex flex-column">
+        <div class="position-absolute bottom-0 start-0" style="
+              width: 10.1cm;
+              height: 6.13cm;
+              border-bottom-left-radius: 31px;
+              border-top-left-radius: 31px;
+              padding-left: 0.5cm;
+              padding-top: 0.4cm;
+            ">
+          <div class="fw-bold" style="font-size: 9.4pt; margin-bottom: 0.2cm">
+            Performa Baterai Solar
+          </div>
+          <div class="d-flex" style="margin-bottom: 0.3cm">
+            <div class="d-flex flex-column align-items-center border-5380cb" style="
+                  width: 2.65cm;
+                  height: 2.73cm;
+                  border-radius: 9px;
+                  margin-right: 0.2cm;
+                ">
+              <div class="fw-bold" style="
+                    font-size: 6.8pt;
+                    margin-top: 0.2cm;
+                    margin-bottom: 0.1cm;
+                  ">
+                Pemanfaatan Solar
+              </div>
+              <div class="d-flex justify-content-center align-items-center bg-white" style="
+                    width: 1.9cm;
+                    height: 1.9cm;
+                    border-radius: 50%;
+                    padding: 0.1cm;
+                    margin-inline: 0.5cm;
+                  ">
+                <div style="width: 1.64cm; height: 1.64cm; position: relative" id="orange-circle"></div>
+              </div>
+            </div>
+            <div class="d-flex flex-column align-items-center border-5380cb" style="
+                  width: 2.65cm;
+                  height: 2.73cm;
+                  border-radius: 9px;
+                  margin-right: 0.2cm;
+                ">
+              <div class="fw-bold" style="
+                    font-size: 6.8pt;
+                    margin-top: 0.2cm;
+                    margin-bottom: 0.1cm;
+                  ">
+                Efisiensi Baterai
+              </div>
+              <div class="d-flex justify-content-center align-items-center bg-white" style="
+                    width: 1.9cm;
+                    height: 1.9cm;
+                    border-radius: 50%;
+                    padding: 0.1cm;
+                    margin-inline: 0.5cm;
+                  ">
+                <div style="width: 1.64cm; height: 1.64cm; position: relative" id="red-circle"></div>
+              </div>
+            </div>
+            <div class="d-flex flex-column justify-content-between" style="width: 3.4cm; height: 2.73cm">
+              <div class="d-flex justify-content-around align-items-center border-5380cb w-100"
+                style="height: 48px; border-radius: 9px">
+                <div class="fw-bold text-213a56 me-3" style="font-size: 6.6pt">
+                  Siklus Baterai
+                </div>
+                <div class="d-flex justify-content-center align-items-center position-relative"
+                  style="width: 0.92cm; height: 0.92cm">
+                  <div class="position-absolute" style="color: white; font-size: 8.2pt; font-weight: bold;">
+                    {{ solar_battery_performance.battery_cycles | round }}
+                  </div>
+                  <img src="{{ url_for('static', filename='assets/img/re.png') }} " style="width: 1.1cm; height: 1.1cm" />
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-around align-items-center border-5380cb w-100"
+                style="height: 1.26cm; border-radius: 9px">
+                
+                  <div class="d-flex flex-column">
+                    <div class="fw-bold text-213a56" style="font-size: 6.5pt">
+                      Energi Surya
+                    </div>
+                    <div class="fw-bold text-213a56" style="font-size: 6.5pt">
+                      Terlewatkan
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-center align-items-center" style="
+                        width: 0.92cm;
+                        height: 0.92cm;
+                        background-color: #ffa824;
+                        border-radius: 50%;
+                      ">
+                    <div class="d-flex flex-column justify-content-center align-items-center text-white text-center"
+                      style="
+                          width: 0.78cm;
+                          height: 0.78cm;
+                          border-radius: 50%;
+                          border: 1px solid white;
+                          font-size: 7.2pt;
+                          line-height: 1;
+                          font-weight: bold;
+                        ">
+                      <div>
+                        {{ solar_battery_performance.solar_missed_self_consumption_kwh | round }}
+                       
+                      </div>
+                      <div style="font-size: 5pt; margin-top: -1px; font-weight: bold;">kWh</div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-column justify-content-center progress-gradient-bg border-5ab69e" style="
+                height: 1.6cm;
+                width: 9.09cm;
+                border-radius: 11px;
+                padding-inline: 0.4cm;
+              ">
+            <div class="fw-bold" style="font-size: 8.7pt">Performa</div>
+            <div class="text-213a56" style="font-size: 7.5pt">
+              {{ solar_battery_performance.performance_text }}
+            </div>
+          </div>
+        </div>
+        <div class="position-absolute d-flex flex-column justify-content-between bottom-0 end-0" style="
+              width: 7.8cm;
+              height: 6cm;
+              border-left: 1px solid #82b4f1;
+              margin-bottom: 0.4cm;
+              padding-left: 0.4cm;
+              padding-right: 0.5cm;
+            ">
+          <div class="fw-bold text-213a56" style="font-size: 9.4pt; margin-bottom: 0.3cm">
+            Tren Progress
+          </div>
+          <div class="d-flex justify-content-between" style="margin-bottom: 0.4cm; gap: 0.2cm">
+            <div class="border-5380cb d-flex flex-column justify-content-center align-items-center"
+              style="width: 2.24cm; height: 3.12cm; border-radius: 9px">
+              <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
+                Penggunaan Daya
+              </div>
+              <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
+                Saat ini vs Sebelumnya
+              </div>
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
+                style="width: 1.9cm; height: 1.9cm">
+                <div style="width: 1.64cm; height: 1.64cm" id="home-circle"></div>
+              </div>
+            </div>
+            <div class="border-5380cb d-flex flex-column justify-content-center align-items-center"
+              style="width: 2.24cm; height: 3.12cm; border-radius: 9px">
+              <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
+                Produksi Solar
+              </div>
+              <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
+                Saat ini vs Sebelumnya
+              </div>
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
+                style="width: 1.9cm; height: 1.9cm">
+                <div style="width: 1.64cm; height: 1.64cm" id="solar-circle"></div>
+              </div>
+            </div>
+            <div class="border-5380cb d-flex flex-column justify-content-center align-items-center"
+              style="width: 2.24cm; height: 3.12cm; border-radius: 9px">
+              <div class="text-213a56 fw-bold" style="font-size: 6.6pt">
+                Baterai
+              </div>
+              <div class="text-213a56" style="font-size: 5.3pt; margin-bottom: 0.1cm">
+                Saat ini vs Sebelumnya
+              </div>
+              <div class="bg-white d-flex justify-content-center align-items-center rounded-circle"
+                style="width: 1.9cm; height: 1.9cm">
+                <div style="width: 1.64cm; height: 1.64cm" id="battery-circle"></div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-column justify-content-center progress-gradient-bg border-5ab69e" style="
+                height: 1.64cm;
+                width: 7.04cm;
+                border-radius: 11px;
+                padding-inline: 0.4cm;
+              ">
+            <div class="fw-bold" style="font-size: 8.7pt">Performa</div>
+            <div class="text-213a56" style="font-size: 7.5pt">
+              {{ progress_trends.trend_text }}
+            </div>
+          </div>
+        </div>
+        <div class="bg-f3f7f9" style="
+              border-bottom-left-radius: 31px;
+              border-top-left-radius: 31px;
+              border-top-right-radius: 31px;
+            ">
+          <div class="d-flex bg-white" style="
+                padding-right: 0.5cm;
+                padding-left: 0.1cm;
+                padding-bottom: 0.4cm;
+                border-radius: 31px;
+                z-index: 1;
+              ">
+            <div class="d-flex justify-content-center align-items-center rounded-pill bg-5380cb fw-bold text-white"
+              style="
+                  padding: 0.3cm;
+                  font-size: 13.3pt;
+                  border-radius: 500px;
+                  width: 1.13cm;
+                  height: 1.13cm;
+                ">
+              04
+            </div>
+            <div class="d-flex justify-content-center align-items-center bg-5380cb fw-bold text-white" style="
+                  padding-left: 0.5cm;
+                  padding-right: 0.4cm;
+                  padding-block: 0.3cm;
+                  font-size: 13.3pt;
+                  border-radius: 37px;
+                  height: 1.13cm;
+                  margin-left: -0.15cm;
+                ">
+              Energi Surya & Baterai + Tren
+            </div>
+          </div>
+        </div>
+        <div class="d-flex bg-f3f7f9" style="
+              border-radius: 24px;
+              border-top-right-radius: 0px;
+              border-bottom-right-radius: 0px;
+              height: 6.13cm;
+              padding-left: 0.5cm;
+            "></div>
+      </div>
+      <div class="bg-f3f7f9" style="
+            width: 9.67cm;
+            padding-left: 0.4cm;
+            padding-top: 0.5cm;
+            padding-right: 0.6cm;
+            padding-bottom: 0.4cm;
+            border-radius: 24px;
+            border-bottom-right-radius: 0px;
+            border-bottom-left-radius: 0px;
+          "></div>
+    </div>
+  </section> -->
+
+  <!-- 05 Environmental Impact -->
+  <!-- <section class="d-flex justify-content-center" style="margin-bottom: 0.7cm">
+    <div class="d-flex flex-column">
+      <div class="bg-f3f9ff" style="
+            border-bottom-left-radius: 31px;
+            border-top-left-radius: 31px;
+            border-top-right-radius: 31px;
+          ">
+        <div class="d-flex bg-white" style="
+              padding-right: 0.5cm;
+              padding-left: 0.1cm;
+              padding-bottom: 0.4cm;
+              border-radius: 31px;
+              z-index: 1;
+            ">
+          <div class="d-flex justify-content-center align-items-center rounded-pill bg-5380cb fw-bold text-white" style="
+                padding: 0.3cm;
+                font-size: 13.3pt;
+                border-radius: 500px;
+                width: 1.13cm;
+                height: 1.13cm;
+              ">
+            05
+          </div>
+          <div class="d-flex justify-content-center align-items-center bg-5380cb fw-bold text-white" style="
+                padding-left: 0.5cm;
+                padding-right: 0.4cm;
+                padding-block: 0.3cm;
+                font-size: 13.3pt;
+                border-radius: 37px;
+                height: 1.13cm;
+                margin-left: -0.15cm;
+              ">
+            Dampak Lingkungan
+          </div>
+        </div>
+      </div>
+      <div class="d-flex bg-f3f9ff" style="
+            border-radius: 24px;
+            border-top-right-radius: 0px;
+            border-bottom-right-radius: 0px;
+            height: 4.93cm;
+            padding-left: 0.6cm;
+            padding-top: 0.4cm;
+            padding-bottom: 0.5cm;
+            padding-right: 0.05cm;
+          ">
+        <div class="d-flex align-items-center w-100 h-100 blue-gradient-bg border-a0cbff"
+          style="border-radius: 9px; padding: 0.3cm; line-height: 0">
+          <img src="{{ url_for('static', filename='assets/img/cloud.png') }} " style="
+                width: 3.5cm;
+                height: 3.11cm;
+
+                display: block;
+                object-fit: cover;
+                margin-right: 0.3cm;
+              " />
+          <div class="d-flex flex-column h-100 justify-content-center fw-bold text-213a56" style="gap: 0.7cm">
+            <div style="font-size: 9.2pt">CO2 Terhindari</div>
+            <div style="font-size: 23.1pt">
+              {{ environmental_impact.co2_avoided_kg | round }}
+              <span style="font-size: 10.8pt">kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex bg-f3f9ff" style="
+          width: 10.4cm;
+          padding-left: 0.5cm;
+          padding-top: 0.6cm;
+          padding-right: 0.5cm;
+          padding-bottom: 0.5cm;
+          border-radius: 24px;
+          border-bottom-right-radius: 0px;
+          border-bottom-left-radius: 0px;
+        ">
+      <div class="d-flex flex-column justify-content-center align-items-center yellow-gradient-bg h-100 border-ffa824"
+        style="width: 4.59cm; border-radius: 9px; margin-right: 0.4cm">
+        <div class="fw-bold text-213a56 text-center" style="font-size: 9.2pt; line-height: 1; margin-inline: 0.5cm">
+          Setara dengan Tidak Mengemudi Mobil Selama
+        </div>
+        <img src="{{ url_for('static', filename='assets/img/car.png') }} " style="width: 2.97cm; height: 2.78cm; margin-bottom: 0.2cm" />
+        <div class="fw-bold text-213a56" style="font-size: 23.1pt">
+          {{ environmental_impact.equivalent_km_driven_avoided | round }}
+          <span class="fw-bold text-213a56" style="font-size: 10.8pt">km</span>
+        </div>
+      </div>
+      <div class="d-flex flex-column justify-content-center align-items-center progress-gradient-bg h-100 border-5ab69e"
+        style="width: 4.59cm; border-radius: 9px">
+        <div class="fw-bold text-213a56 text-center" style="font-size: 9.2pt; line-height: 1; margin-inline: 0.5cm">
+          Setara dengan Jumlah Pohon yang Ditanam
+        </div>
+        <img src="{{ url_for('static', filename='assets/img/tree.png') }} " style="width: 2.97cm; height: 2.78cm; margin-bottom: 0.2cm" />
+        <div class="fw-bold text-213a56" style="font-size: 23.1pt">
+          {{ environmental_impact.equivalent_trees_planted | round }}
+          <span class="fw-bold text-213a56" style="font-size: 10.8pt">trees</span>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- 06 Anomalies and Opportunities -->
+  <section class="d-flex justify-content-center" style="page-break-before: always; padding-top: 1.5cm;">
+    <div class="d-flex flex-column">
+      <div class="d-flex bg-white" style="
+            padding-right: 0.5cm;
+            padding-left: 0.1cm;
+            padding-bottom: 0.3cm;
+            border-radius: 31px;
+            margin-left: 0.2cm;
+            z-index: 1;
+          ">
+        <div class="d-flex justify-content-center align-items-center rounded-pill bg-5380cb fw-bold text-white" style="
+              padding: 0.2cm;
+              font-size: 13.3pt;
+              border-radius: 500px;
+              width: 1.13cm;
+              height: 1.13cm;
+            ">
+          03
+        </div>
+        <div class="d-flex justify-content-center align-items-center bg-5380cb fw-bold text-white" style="
+              padding-left: 0.4cm;
+              padding-right: 0.2cm;
+              padding-block: 0.3cm;
+              font-size: 13.3pt;
+              border-radius: 37px;
+              height: 1.13cm;
+              line-height: 1;
+              margin-left: -0.15cm;
+            ">
+          Anomali dan Peluang
+        </div>
+      </div>
+      <div class="d-flex flex-column bg-e9f1ff" style="
+            border-radius: 23px;
+            height: 3.74cm;
+            margin-right: 0.3cm;
+            padding: 0.6cm;
+            padding-top: 0.5cm;
+          ">
+        <div class="text-213a56 fw-bold" style="font-size: 9.4pt; margin-bottom: 0.2cm; line-height: 1">
+          Anomali
+        </div>
+        <div class="d-flex justify-content-center align-items-center border-a0cbff bg-white"
+          style="width: 7.32cm; height: 2.11cm; border-radius: 13px;  padding: 0.2cm;">
+          <div class="d-flex justify-content-center align-items-center red-gradient-bg rounded-pill" style="
+                width: 1.53cm;
+                height: 1.53cm;
+                border: 1px solid #e58383;
+                margin-right: 0.3cm;
+              ">
+            <img src="{{ url_for('static', filename='assets/img/danger.png') }} " style="width: 1.5cm; height: 1.5cm" />
+          </div>
+          <div class="d-flex flex-column justify-content-center">
+            <div class="fw-bold text-213a56" style="font-size: 9pt; margin-bottom: 0.2cm; line-height: 1">
+              {{ anomalies_and_opportunities.anomalies[0].anomaly_type }}
+            </div>
+            <div class="text-213a56" style="font-size: 6.8pt; line-height: 1">
+              {{ anomalies_and_opportunities.anomalies[0].related_device_or_time }}
+            </div>
+            <div class="fw-bold" style="
+                  font-size: 16.6pt;
+                  color: #dd4244;
+                  padding: 0;
+                  line-height: 1;
+                ">
+              14.3
+              <!-- DYNAMIC --><span style="font-size: 8.5pt">%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-e9f1ff" style="
+          width: 9.16cm;
+          padding-left: 0.4cm;
+          padding-top: 0.5cm;
+          padding-right: 0.6cm;
+          padding-bottom: 0.4cm;
+          border-radius: 24px;
+        ">
+      <div class="text-213a56 fw-bold" style="font-size: 9.4pt; margin-bottom: 0.2cm; line-height: 1">
+        Peluang
+      </div>
+      <div class="d-flex justify-content-center align-items-center border-a0cbff bg-white" style="
+            height: 2.82cm;
+            border-radius: 13px;
+            margin-bottom: 0.3cm;
+            padding-left: 0.3cm;
+          ">
+        <div class="d-flex justify-content-center align-items-center progress-gradient-bg rounded-pill border-5ab69e"
+          style="
+              width: 1.53cm;
+              height: 1.53cm;
+
+              margin-right: 0.3cm;
+            ">
+          <img src="{{ url_for('static', filename='assets/img/lamp.png') }} " style="width: 1.5cm; height: 1.5cm" />
+        </div>
+        <div class="d-flex flex-column justify-content-center">
+          <div class="fw-bold text-213a56" style="font-size: 7.8pt; margin-bottom: 0.2cm; line-height: 1">
+            {{ anomalies_and_opportunities.opportunity.description }}
+          </div>
+          <div class="d-flex align-items-center text-213a56" style="
+                font-size: 7.3pt;
+                background-color: #7ed957;
+                height: 0.57cm;
+                line-height: 1;
+                padding: 0.2cm;
+                border-radius: 6px;
+                width: fit-content;
+                margin-bottom: 0.2cm;
+              ">
+            <span class="fw-bold">Potensi Penghematan: </span> {{ anomalies_and_opportunities.opportunity.potential_savings_kwh | kwh}} kWh
+            <!-- DYNAMIC -->
+          </div>
+          <div class="d-flex align-items-center text-213a56" style="
+                font-size: 7.3pt;
+                background-color: #7ed957;
+                height: 0.57cm;
+                line-height: 1;
+                padding: 0.2cm;
+                border-radius: 6px;
+                width: fit-content;
+              ">
+            <span class="fw-bold">Potensi Penghematan Biaya: </span> Rp.{{ anomalies_and_opportunities.opportunity.potential_savings_idr | rupiah }}
+            <!-- DYNAMIC -->
+          </div>
+        </div>
+      </div>
+      <div class="text-213a56" style="line-height: 1; font-size: 7.5pt">
+        {{ anomalies_and_opportunities.anomaly_summary_text }}
+      </div>
+    </div>
+  </section>
+
+  <footer
+    class="d-flex flex-column justify-content-center align-items-center header-gradient-bg text-white position-relative overflow-hidden"
+    style="
+        border-top-left-radius: 50px;
+        border-top-right-radius: 50px;
+        overflow: hidden;
+        height: 4.5cm;
+      ">
+    <div class="fw-bold" style="font-size: 12pt; margin-bottom: 0.1cm">
+      Brought to you by
+    </div>
+    <img style="width: 4.5cm; object-fit: contain;" src="{{ url_for('static', filename='assets/img/MASTER LOGO 2.png') }} " alt="Logo" />
+    <img src="{{ url_for('static', filename='assets/img/header_background.png') }}" alt="header_background" style="object-fit: cover; transform: rotate(180deg)"
+      class="position-absolute top-0 end-0 w-100" />
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/progressbar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+  <script>
+
+    // Source Breakdown
+    // const dgCtx = document.getElementById('dgChart').getContext('2d');
+
+    // new Chart(dgCtx, {
+    //   type: 'doughnut',
+    //   data: {
+    //     labels: ['Blue', 'Orange', 'Green'],
+    //     datasets: [{
+    //       data: [{{source_breakdown.solar_percentages}}, {{source_breakdown.grid_percentages}}],
+    //       backgroundColor: ['#5380cb', '#ffa824', '#30ba95'],
+    //       borderWidth: 0
+    //     }]
+    //   },
+    //   options: {
+    //     responsive: true,
+    //     maintainAspectRatio: false,
+    //     cutout: '70%',
+    //     plugins: {
+    //       legend: { display: false },
+    //       tooltip: { enabled: false }
+    //     }
+    //   }
+    // });
+
+    function createCircularProgress({
+      selector,
+      value = 0.75,
+      color = "#7ed957",
+      trailColor = "#f3f7f9",
+      icon = "{{ url_for('static', filename='assets/img/green_energy.png') }} ",
+      fontSize = "17.4pt",
+      top = "-0.9cm",
+      margin_top = "0.1cm",
+      icon_width = "0.58cm",
+      icon_height = "0.57cm",
+      fontsize_percent = "8pt",
+      isKwh = false,
+      kwhText = "",
+      isArrow = true,
+      isArrowUp = true,
+      arrowSize = "9px",
+      arrowColor = "#62cb35",
+    }) {
+      const bar = new ProgressBar.Circle(selector, {
+        strokeWidth: 5,
+        color: color,
+        trailColor: trailColor,
+        trailWidth: 5,
+        svgStyle: {
+          width: "100%",
+          height: "100%",
+          padding: 0,
+          margin: 0,
+        },
+        text: {
+          value: `
+    <div style="position: relative; width: 100%; height: 100%;">
+      <img src="${icon}"
+           style="position: absolute; top: ${top}; left: 50%; transform: translateX(-50%); width: ${icon_width}; height: ${icon_height};" />
+      <div id="progress-text"
+           style="position: absolute; transform: translate(-50%, -50%);
+                  width: 1.2cm; text-align: center;
+                  font-size: ${fontSize}; font-weight: bold; color: #213a56; margin-top: ${margin_top};">
+        <div id="progress-number" class="d-flex justify-content-center align-items-center" style="${isKwh ? "padding-top:0.15cm" : ""
+            }; white-space: nowrap;">
+          ${isArrow
+              ? `<i class="fa-solid ${isArrowUp ? "fa-up-long" : "fa-down-long"
+              }"
+                  style="
+                    font-size: 14px;
+                    color: ${isArrowUp ? "#e74c3c" : "#62cb35"};
+                    margin-right: 0.1cm;
+                  "></i>`
+              : ""
+            }
+          0<span style="font-size: ${fontsize_percent};">%</span>
+        </div>
+        ${isKwh
+              ? `<div style="font-size: 4.1pt;margin-top: -0.1cm;">${kwhText}</div>`
+              : ""
+            }
+      </div>
+    </div>
+  `,
+          style: {
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            transform: "translate(-50%, -50%)",
+            padding: 0,
+            margin: 0,
+            color: "#213a56",
+          },
+        },
+        step: function (state, circle) {
+          const rawValue = value * 100;
+          const percent = Number.isInteger(rawValue)
+            ? rawValue.toFixed(0)
+            : rawValue.toFixed(1);
+
+          const textEl = document.querySelector(
+            `${selector} #progress-number`
+          );
+          if (textEl) {
+            const iconHTML = isArrow
+              ? `<i class="fa-solid ${isArrowUp ? "fa-up-long" : "fa-down-long"
+              }"
+            style="font-size: ${arrowSize}; color: ${arrowColor};
+                   margin-right: 0.1cm;"></i>`
+              : "";
+
+            textEl.innerHTML = `${iconHTML}${percent}<span style="font-size: ${fontsize_percent};">%</span>`;
+
+            textEl.style.marginTop = isKwh ? "0.1cm" : "0";
+          }
+        },
+      });
+
+      if (value >= 0 && value <= 1) {
+        bar.animate(value);
+      } else {
+        bar.set(0);
+      }
+    }
+    createCircularProgress({
+      selector: "#circle-container",
+      trailColor: "white",
+      value: {{executive_summary.change_total_energy_percent / 100}}, // DYNAMIC
+      color: "#7ed957",
+      icon: "{{ url_for('static', filename='assets/img/green_energy.png') }}",
+      fontSize: "13.4pt",
+      top: "-0.8cm",
+      margin_top: "0.1cm",
+      isArrowUp: false,
+    });
+    createCircularProgress({
+      selector: "#blue-circle",
+      value: {{ device_insights.top_consume_percent / 100 }}, // DYNAMIC
+      color: "#e58383",
+      icon: "{{ url_for('static', filename='assets/img/darkblue_energy.png') }}",
+      fontSize: "8.4pt",
+      top: "-0.6cm",
+      margin_top: "0cm",
+      icon_width: "0.47cm",
+      icon_height: "0.49cm",
+      fontsize_percent: "4.7pt",
+      isKwh: true,
+      // kwhText: "({{ device_insights.top_change_plus_comparison_kwh | kwh  }} kWh)", // DYNAMIC
+      kwhLeft: "0cm",
+      arrowColor: "#e58383",
+      isArrowUp: {{ ((device_insights.top_consume_percent / 100) > 0 ) | tojson }},
+    });
+    createCircularProgress({
+      selector: "#lampu-circle",
+      value: {{ device_insights.top_change_plus_percent / 100 }}, // DYNAMIC
+      color: "#e58383",
+      icon: "{{ url_for('static', filename='assets/img/darkblue_energy.png') }}",
+      fontSize: "8.4pt",
+      top: "-0.6cm",
+      margin_top: "0cm",
+      icon_width: "0.47cm",
+      icon_height: "0.49cm",
+      fontsize_percent: "4.7pt",
+      isKwh: true,
+      // kwhText: "({{ device_insights.top_change_plus_comparison_kwh | kwh  }} kWh)", // DYNAMIC
+      kwhLeft: "0cm",
+      arrowColor: "#e58383",
+      isArrowUp: {{ ((device_insights.top_change_plus_percent / 100) > 0 ) | tojson }}
+    });
+    createCircularProgress({
+      selector: "#kulkas-circle",
+      value: {{ device_insights.top_change_min_percent / 100 }}, // DYNAMIC
+      color: "#896db7",
+      icon: "{{ url_for('static', filename='assets/img/darkblue_energy.png') }}",
+      fontSize: "8.4pt",
+      top: "-0.6cm",
+      margin_top: "0cm",
+      icon_width: "0.47cm",
+      icon_height: "0.49cm",
+      fontsize_percent: "4.7pt",
+      isKwh: true,
+      // kwhText: "({{ device_insights.top_change_min_comparison_kwh | kwh }} kWh)", // DYNAMIC
+      kwhLeft: "0cm",
+      isArrowUp: {{ ((device_insights.top_change_min_percent / 100) > 0 ) | tojson }},
+    });
+
+    const ctx = document.getElementById("myPieChart").getContext("2d");
+    const devices = {{ device_insights.devices | tojson }};
+    const deviceNames = devices.map(d => d.device_name);
+    const totalKwh = devices.reduce((sum, d) => sum + d.energy_usage_kwh, 0);
+    const devicePercentages = devices.map(d => (d.energy_usage_kwh / totalKwh) * 100);
+    const backgroundColors = [
+      "#3cc", "#96c", "#fa3", "#e77", "#7c5", "#4b70c0", "#ccc"
+    ].slice(0, deviceNames.length);
+
+    const data = {
+      labels: deviceNames,
+      datasets: [
+        {
+          data: devicePercentages,
+          backgroundColor: backgroundColors,
+          borderWidth: 0,
+        },
+      ],
+    };
+
+    const config = {
+      type: "pie",
+      data: data,
+      options: {
+        responsive: false,
+        layout: {
+          padding: {
+            top: 30,
+            bottom: 30,
+            left: 30,
+            right: 30,
+          },
+        },
+        plugins: {
+          datalabels: {
+            clip: false,
+            color: "black",
+            formatter: (value, ctx) => {
+              const label = ctx.chart.data.labels[ctx.dataIndex];
+              return `${value.toFixed(1)}%`;
+            },
+            anchor: "end",
+            align: "end",
+            offset: 3,
+            font: {
+              size: 16,
+            },
+          },
+          legend: {
+            display: true,
+            position: "bottom",
+            labels: {
+              padding:20,
+              font: {
+                size:16,
+                weight: "bold",
+              },
+              boxWidth:10,
+              boxHeight:10,
+            },
+          },
+        },
+      },
+      plugins: [ChartDataLabels],
+    };
+
+    new Chart(ctx, config);
+
+
+    const ctx_2 = document.getElementById("roundedBarChart").getContext("2d");
+
+    const data_2 = {
+      labels: ["Bar 1", "Bar 2"],
+      datasets: [
+        {
+          label: "Data",
+          data: [{{ cost_optimization.previous_cost_idr }}, {{ cost_optimization.actual_cost_idr }}], // DYNAMIC
+          backgroundColor: ["#213a56", "#5183d6"],
+          borderRadius: 50,
+          barThickness: 900,
+        },
+      ],
+    };
+
+    const config_2 = {
+      type: "bar",
+      data: data_2,
+      options: {
+        responsive: false,
+        layout: {
+          padding: {
+            top: 150,
+            bottom: 30,
+            left: 30,
+            right: 30,
+          },
+        },
+        plugins: {
+          legend: {display: false},
+          datalabels: {
+            anchor: "end",
+            align: "end",
+            font: {
+              weight: "bold",
+              size: 150,
+            },
+            formatter: (value) => {
+            return Math.round(value).toLocaleString("id-ID");
+          },
+            color: "#1f3652",
+          },
+        },
+        scales: {
+          x: {
+            grid: {display: false},
+            ticks: {display: false},
+          },
+          y: {
+            beginAtZero: true,
+            grid: {drawTicks: false},
+            ticks: {display: false},
+          },
+        },
+      },
+      plugins: [ChartDataLabels],
+    };
+
+    new Chart(ctx_2, config_2);
+
+    const ctx_3 = document.getElementById("myChart").getContext("2d");
+
+      new Chart(ctx_3, {
+        type: "bar",
+        data: {
+          labels: [
+            "00.00",
+            "03.00",
+            "06.00",
+            "09.00",
+            "12.00",
+            "15.00",
+            "18.00",
+            "21.00",
+          ],
+        datasets: [
+          {
+            label: "Aktivitas",
+            data: [
+              {% for value in executive_summary.hourly_energy_usage %}
+                {{ value }}{% if not loop.last %}, {% endif %}
+              {% endfor %}
+            ], // DYNAMIC
+            backgroundColor: "#1d2b47",
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              stepSize: 1,
+              font: {
+                size: 8,
+              },
+            },
+          },
+          x: {
+            ticks: {
+              font: {
+                size: 10,
+                weight: "bold",
+              },
+              maxRotation: 0, // biar gak miring
+              minRotation: 0, // biar tetap horizontal
+              callback: function (value, index) {
+                const interval = 2;
+                return index % interval === 0
+                  ? this.getLabelForValue(value)
+                  : "";
+              },
+            },
+          },
+        },
+        plugins: {
+          legend: {
+            display: false,
+          },
+        },
+      },
+    });
+
+    const maxGrid = {{ source_breakdown.grid_import_kwh }} > {{ source_breakdown.grid_export_kwh }} ? {{ source_breakdown.grid_import_kwh }} : {{ source_breakdown.grid_export_kwh }};
+    const isLeft = {{ source_breakdown.grid_import_kwh }} > {{ source_breakdown.grid_export_kwh }}
+    const nett = Math.abs({{ source_breakdown.grid_import_kwh }} - {{ source_breakdown.grid_export_kwh }})
+    const gridPercent = (nett / maxGrid) * 100;
+    const value = isLeft? 50 - ((gridPercent / 100) * 50) : gridPercent;
+    const gaugeChart = new Chart(document.getElementById("gaugeChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["Low", "High"],
+        datasets: [
+          {
+            data: [50, 50], // DYNAMIC
+            backgroundColor: ["#5a86d6", "#9370db"],
+            borderWidth: 0,
+            cutout: "55%",
+            rotation: -90,
+            circumference: 180,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {display: false},
+          tooltip: {enabled: false},
+        },
+      },
+      plugins: [
+        {
+          id: "needle",
+          afterDatasetDraw(chart, args, options) {
+            const {
+              ctx,
+              chartArea: {width, height, top},
+              data,
+            } = chart;
+            const needleValue = value;
+            const angle = Math.PI + (needleValue / 100) * Math.PI;
+
+            const cx = chart.getDatasetMeta(0).data[0].x;
+            const cy = chart.getDatasetMeta(0).data[0].y;
+            const radius = chart.getDatasetMeta(0).data[0].outerRadius;
+
+            const needleLength = radius * 0.9;
+            const needleRadius = 6;
+
+            const x = cx + needleLength * Math.cos(angle);
+            const y = cy + needleLength * Math.sin(angle);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x, y);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#1d2b47";
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, needleRadius, 0, Math.PI * 2);
+            ctx.fillStyle = "#1d2b47";
+            ctx.fill();
+          },
+        },
+      ],
+    });
+
+    const sufficiencyValue = {{ source_breakdown.self_sufficiency_percent }};
+    const sufficiency = new Chart(document.getElementById("sufficiency-chart"), {
+      type: "doughnut",
+      data: {
+        labels: ["Low", "High"],
+        datasets: [
+          {
+            data: [{{source_breakdown.self_sufficiency_percent}}, 100 - {{ source_breakdown.self_sufficiency_percent }}], // DYNAMIC
+            backgroundColor: ["#ffb703", "#dee2e6"],
+            borderWidth: 0,
+            cutout: "55%",
+            rotation: -90,
+            circumference: 180,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {display: false},
+          tooltip: {enabled: false},
+        },
+      },
+      plugins: [
+        {
+          id: "needle",
+          afterDatasetDraw(chart, args, options) {
+            const {
+              ctx,
+              chartArea: {width, height, top},
+              data,
+            } = chart;
+            const needleValue = sufficiencyValue;
+            const angle = Math.PI + (needleValue / 100) * Math.PI;
+
+            const cx = chart.getDatasetMeta(0).data[0].x;
+            const cy = chart.getDatasetMeta(0).data[0].y;
+            const radius = chart.getDatasetMeta(0).data[0].outerRadius;
+
+            const needleLength = radius * 0.9;
+            const needleRadius = 6;
+
+            const x = cx + needleLength * Math.cos(angle);
+            const y = cy + needleLength * Math.sin(angle);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x, y);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#1d2b47";
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, needleRadius, 0, Math.PI * 2);
+            ctx.fillStyle = "#1d2b47";
+            ctx.fill();
+          },
+        },
+      ],
+    });
+
+    createCircularProgress({
+      selector: "#orange-circle",
+      value: {{ solar_battery_performance.solar_utilization_percent / 100 }}, // DYNAMIC
+      color: "#ffa824",
+      icon: "{{ url_for('static', filename='assets/img/solar.png') }} ",
+      fontSize: "11.6pt",
+      top: "-0.6cm",
+      margin_top: "0.2cm",
+      isArrow: false,
+    });
+
+    createCircularProgress({
+      selector: "#red-circle",
+      value: {{ solar_battery_performance.battery_efficiency_percent / 100 }}, // DYNAMIC
+      color: "#e58383",
+      icon: "{{ url_for('static', filename='assets/img/battery.png') }} ",
+      fontSize: "11.6pt",
+      top: "-0.6cm",
+      margin_top: "0.2cm",
+      isArrow: false,
+    });
+
+    createCircularProgress({
+      selector: "#home-circle",
+      value: {{progress_trends.current_vs_last_period_percent / 100}}, // DYNAMIC
+      color: "#5380cb",
+      icon: "{{ url_for('static', filename='assets/img/home.png') }} ",
+      fontSize: "11.1pt",
+      top: "-0.7cm",
+      margin_top: "0cm",
+      icon_width: "0.47cm",
+      icon_height: "0.49cm",
+      fontsize_percent: "6pt",
+      isKwh: true,
+      // kwhText: "({{ progress_trends.current_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
+      isArrowUp: {{ (progress_trends.current_vs_last_period_kwh > 0) | tojson }},
+    });
+
+    createCircularProgress({
+      selector: "#solar-circle",
+      value: {{progress_trends.solar_vs_last_period_percent / 100}}, // DYNAMIC
+      color: "#ffa824",
+      icon: "{{ url_for('static', filename='assets/img/solar.png') }} ",
+      fontSize: "11.1pt",
+      top: "-0.7cm",
+      margin_top: "0cm",
+      icon_width: "0.47cm",
+      icon_height: "0.49cm",
+      fontsize_percent: "6pt",
+      isKwh: true,
+      // kwhText: "({{ progress_trends.solar_vs_last_period_kwh | kwh }} kWh)", // DYNAMIC
+      isArrowUp: {{ (progress_trends.solar_vs_last_period_kwh > 0) | tojson }}
+    });
+
+    createCircularProgress({
+      selector: "#battery-circle",
+      value: {{progress_trends.battery_vs_last_period_percent / 100}}, // DYNAMIC
+      color: "#e58383",
+      icon: "{{ url_for('static', filename='assets/img/battery.png') }}",
+      fontSize: "11.1pt",
+      top: "-0.7cm",
+      margin_top: "0cm",
+      icon_width: "0.47cm",
+      icon_height: "0.49cm",
+      fontsize_percent: "6pt",
+      isKwh: true,
+      // kwhText: "({{ progress_trends.battery_vs_last_period_kwh | kwh }}) kWh", // DYNAMIC
+      kwhLeft: "0cm",
+      isArrowUp: {{(progress_trends.battery_vs_last_period_kwh > 0) | tojson}},
+    });
+  </script>
+</body>
+
+</html>
+<!-- RIGHT SECTION -->
