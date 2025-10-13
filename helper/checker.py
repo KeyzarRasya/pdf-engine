@@ -103,3 +103,6 @@ def check_missing_key(data):
             if data[key].get(rd_key) is None:
                 logger.info(f"{key}.{rd_key} is missing, setting to 0")
                 data[key][rd_key] = 0
+
+def using_solar(data):
+    return data['source_breakdown']['solar_to_home_kwh'] > 0
