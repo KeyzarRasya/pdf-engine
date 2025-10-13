@@ -1,6 +1,6 @@
 import math
 from helper.filter import num_round, format_rupiah, format_kwh, format_hour, hour_to_period
-from helper.checker import check_missing_key
+from helper.checker import check_missing_key, using_solar
 from helper.progress import get_progress_summary
 from playwright.sync_api import sync_playwright
 import tempfile
@@ -121,8 +121,11 @@ def residential_pdf():
     data = request.get_json()
     check_missing_key(data)
     
-    html_content = render_template("residential_energy_report.html", **data, get_progress_summary=get_progress_summary)
-
+    if using_solar(data):
+        html_content = render_template("residential_energy_report.html", **data, get_progress_summary=get_progress_summary)
+    else:
+        html_content = render_template("report_no_solar.html", **data, get_progress_summary=get_progress_summary)
+        
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp_pdf:
         try:
             with sync_playwright() as p:
