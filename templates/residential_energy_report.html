@@ -358,7 +358,7 @@
             style="width: 1.42cm; height: 1.42cm; outline: 2px solid #e58383">
             <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.2cm" src="{{ url_for('static', filename='assets/img/home.png') }} " />
             <div class="text-213a56" style="font-size: 5.3pt">
-              {{ (source_breakdown.solar_to_home_kwh + source_breakdown.grid_export_kwh + source_breakdown.battery_discharge_kwh) | round | kwh }} kWh
+              {{ (source_breakdown.solar_to_home_kwh + source_breakdown.grid_import_kwh + source_breakdown.battery_charge_kwh - source_breakdown.grid_export_kwh - source_breakdown.battery_discharge_kwh ) | round | kwh }} kWh
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -737,10 +737,10 @@ Kemandirian Energi
                 
                   <div class="d-flex flex-column">
                     <div class="fw-bold text-213a56" style="font-size: 6.5pt">
-                      Energi Surya
+                      Surplus
                     </div>
                     <div class="fw-bold text-213a56" style="font-size: 6.5pt">
-                      Terlewatkan
+                      Energi Surya
                     </div>
                   </div>
 
@@ -761,7 +761,7 @@ Kemandirian Energi
                           font-weight: bold;
                         ">
                       <div>
-                        {{ solar_battery_performance.solar_missed_self_consumption_kwh | round }}
+                        {{ source_breakdown.grid_export_kwh | round }}
                         <!-- DYNAMIC -->
                       </div>
                       <div style="font-size: 5pt; margin-top: -1px; font-weight: bold;">kWh</div>
@@ -1353,10 +1353,13 @@ Kemandirian Energi
     });
 
     const ctx = document.getElementById("myPieChart").getContext("2d");
+    const untrackedKwh = {{ device_insights.previous_untracked_consumption_kwh | tojson }};
     const devices = {{ device_insights.devices | tojson }};
     const deviceNames = devices.map(d => d.device_name);
     const totalKwh = devices.reduce((sum, d) => sum + d.energy_usage_kwh, 0);
-    const devicePercentages = devices.map(d => (d.energy_usage_kwh / totalKwh) * 100);
+    const devicePercentages = devices.map(d => (d.previous_energy_usage_kwh / totalKwh) * 100);
+    deviceNames.push("Untracked");
+    devicePercentages.push((untrackedKwh / totalKwh) * 100);
     const backgroundColors = [
       "#3cc", "#96c", "#fa3", "#e77", "#7c5", "#4b70c0", "#ccc"
     ].slice(0, deviceNames.length);
