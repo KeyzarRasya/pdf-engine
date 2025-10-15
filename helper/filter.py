@@ -37,19 +37,20 @@ def hour_to_period(hour: int) -> str:
         hour = int(hour)
     except (ValueError, TypeError):
         return str(hour)
-
+    
     if 0 <= hour <= 5:
-        return "Early Morning Hours"
+        return "Waktu Dini Hari"
     elif 6 <= hour <= 11:
-        return "Morning Hours"
+        return "Waktu Pagi"
     elif 12 <= hour <= 17:
-        return "Afternoon Hours"
+        return "Waktu Siang"
     elif 18 <= hour <= 21:
-        return "Evening Hours"
+        return "Waktu Sore"
     elif 22 <= hour <= 23:
-        return "Late Night Hours"
+        return "Waktu Malam"
     else:
-        return "Invalid Hour"
+        return "Jam Tidak Valid"
+
 
 def num_round(num):
     return round(num)
