@@ -29,7 +29,7 @@
       <img style="width: 3.41cm; height: 0.89cm; margin-bottom: 0.6cm" src="{{url_for('static', filename='assets/img/MASTER LOGO 2.png')}}  " alt="Logo" />
       <div class="d-flex align-items-center text-a0cbff fw-bold"
         style="font-size: 24.3pt; margin-bottom: 0.3cm; height: 1.03cm">
-        Laporan Wawasan Energi Bulanan
+        Laporan Analisis Energi Bulanan
       </div>
       <div class="d-flex">
         <div class="d-flex justify-content-center align-items-center bg-a0cbff rounded-100 text-213a56 rounded-pill"
@@ -309,7 +309,7 @@
               "></div>
           <div class="text-center">
             <div class="fw-bold text-213a56" style="font-size: 7.3pt">
-              Perubahan Trend
+              Perubahan Performa
             </div>
             <div class="text-213a56" style="font-size: 5.3pt">
               {{ energy_consumption_overview.usage_trend_kwh | kwh }} kWh | {{ energy_consumption_overview.usage_trend_percent | kwh }} %
@@ -336,7 +336,7 @@
           style="width: 1.42cm; height: 1.42cm; outline: 2px solid #ffa824">
           <img style="width: 0.66cm; height: 0.69cm; margin-top: 0.1cm" src="{{ url_for('static', filename='assets/img/solar.png') }} " />
           <div class="text-213a56" style="font-size: 5.3pt">
-            {{ source_breakdown.solar_to_home_kwh | round | kwh }} kWh
+            {{ source_breakdown.solar_production_kwh | round | kwh }} kWh
             <!-- DYNAMIC  -->
           </div>
         </div>
@@ -358,7 +358,7 @@
             style="width: 1.42cm; height: 1.42cm; outline: 2px solid #e58383">
             <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.2cm" src="{{ url_for('static', filename='assets/img/home.png') }} " />
             <div class="text-213a56" style="font-size: 5.3pt">
-              {{ (source_breakdown.solar_to_home_kwh + source_breakdown.grid_import_kwh + source_breakdown.battery_charge_kwh - source_breakdown.grid_export_kwh - source_breakdown.battery_discharge_kwh ) | round | kwh }} kWh
+              {{ executive_summary.current_total_energy_kwh | kwh }} kWh
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -388,7 +388,7 @@
             margin-block: 0.5cm;
           ">
         <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.2cm">
-          Konsumsi Bersih
+          Konsumsi Bersih Grid
         </div>
         <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
               width: 3.28cm;
@@ -409,7 +409,7 @@
         </div>
 
         <div class="fw-bold text-213a56" style="font-size: 7.3pt; margin-bottom: 0.1cm; margin-top: 0.5cm;">
-          Kemandirian Energi
+          Kontribusi Energi Surya
         </div>
         <div class="d-flex flex-column justify-content-center align-items-center bg-white border-a0cbff" style="
               width: 3.28cm;
@@ -421,7 +421,7 @@
           <canvas id="sufficiency-chart" width="400" height="200" class="w-100 h-100"></canvas>
 
           <div class="fw-bold text-213a56" style="font-size: 8.2pt">
-            {{ source_breakdown.self_sufficiency_percent | kwh }} <span style="font-size: 5.3pt">%</span>
+            {{  ((source_breakdown.solar_to_home_kwh / executive_summary.current_total_energy_kwh) * 100) | kwh }} <span style="font-size: 5.3pt">%</span>
             <!-- DYNAMIC  -->
           </div>
           <div class="text-213a56" style="font-size: 4.9pt; margin-bottom: 0.2cm; text-align: center;">Kemajuan yang luar biasa!
@@ -481,7 +481,7 @@ Kemandirian Energi
           ">
         <div class="flex-grow-1 d-flex">
           <div>
-            <div class="fw-bold text-213a56" style="font-size: 11pt; margin-bottom: 0.7cm; margin-top: 0.3cm">
+            <div class="fw-bold text-213a56" style="font-size: 11pt; margin-bottom: 0.1cm; margin-top: 0.3cm">
               Perangkat
             </div>
 
@@ -567,7 +567,7 @@ Kemandirian Energi
           border-bottom-left-radius: 0px;
         ">
       <div class="fw-bold text-213a56" style="font-size: 9.4pt; margin-bottom: 0.2cm">
-        Optimisasi Biaya
+        Optimasi Biaya Listrik
       </div>
       <div class="d-flex justify-content-center align-items-center bg-white border-a0cbff" style="
             border-radius: 13px;
@@ -792,7 +792,7 @@ Kemandirian Energi
               padding-right: 0.5cm;
             ">
           <div class="fw-bold text-213a56" style="font-size: 9.4pt; margin-bottom: 0.3cm">
-            Tren Progress
+            Perubahan Performa Energi
           </div>
           <div class="d-flex justify-content-between" style="margin-bottom: 0.4cm; gap: 0.2cm">
             <div class="border-5380cb d-flex flex-column justify-content-center align-items-center"
@@ -962,7 +962,7 @@ Kemandirian Energi
                 margin-right: 0.3cm;
               " />
           <div class="d-flex flex-column h-100 justify-content-center fw-bold text-213a56" style="gap: 0.7cm">
-            <div style="font-size: 9.2pt">CO2 Terhindari</div>
+            <div style="font-size: 9.2pt">Reduksi CO<sub>2</sub></div>
             <div style="font-size: 23.1pt">
               {{ environmental_impact.co2_avoided_kg | round }}
               <!-- DYNAMIC --><span style="font-size: 10.8pt">kg</span>
@@ -1060,20 +1060,19 @@ Kemandirian Energi
             <img src="{{ url_for('static', filename='assets/img/danger.png') }} " style="width: 1.5cm; height: 1.5cm" />
           </div>
           <div class="d-flex flex-column justify-content-center">
-            <div class="fw-bold text-213a56" style="font-size: 9pt; margin-bottom: 0.2cm; line-height: 1">
+            <div class="fw-bold text-213a56" style="font-size: 9pt; margin-bottom: 0.1cm; line-height: 1">
               {{ anomalies_and_opportunities.anomalies[0].anomaly_type }}
             </div>
-            <div class="text-213a56" style="font-size: 6.8pt; line-height: 1">
+            <div class="text-213a56" style="font-size: 6.8pt; line-height: 1; margin-bottom: 0.1cm;">
               {{ anomalies_and_opportunities.anomalies[0].related_device_or_time }}
             </div>
             <div class="fw-bold" style="
-                  font-size: 16.6pt;
+                  font-size: 11pt;
                   color: #dd4244;
                   padding: 0;
                   line-height: 1;
                 ">
-              14.3
-              <!-- DYNAMIC --><span style="font-size: 8.5pt">%</span>
+              {{ anomalies_and_opportunities.anomalies[0].related_value }}
             </div>
           </div>
         </div>
@@ -1294,12 +1293,14 @@ Kemandirian Energi
       selector: "#circle-container",
       trailColor: "white",
       value: {{executive_summary.change_total_energy_percent / 100}}, // DYNAMIC
-      color: "#7ed957",
+      color: "#e74c3c",
       icon: "{{ url_for('static', filename='assets/img/green_energy.png') }}",
       fontSize: "13.4pt",
       top: "-0.8cm",
       margin_top: "0.1cm",
-      isArrowUp: false,
+      isArrowUp: {{ ((executive_summary.change_total_energy_percent / 100) > 0) | tojson }},
+      arrowColor: '{{ "#e74c3c" if (executive_summary.change_total_energy_percent / 100) > 0 else "#62cb35" }}'
+
     });
     createCircularProgress({
       selector: "#blue-circle",
@@ -1353,13 +1354,16 @@ Kemandirian Energi
     });
 
     const ctx = document.getElementById("myPieChart").getContext("2d");
-    const untrackedKwh = {{ device_insights.previous_untracked_consumption_kwh | tojson }};
+    const untrackedKwh = {{ device_insights.untracked_consumption_kwh | tojson }};
     const devices = {{ device_insights.devices | tojson }};
     const deviceNames = devices.map(d => d.device_name);
-    const totalKwh = devices.reduce((sum, d) => sum + d.energy_usage_kwh, 0);
-    const devicePercentages = devices.map(d => (d.previous_energy_usage_kwh / totalKwh) * 100);
-    deviceNames.push("Untracked");
-    devicePercentages.push((untrackedKwh / totalKwh) * 100);
+    let totalKwh = devices.reduce((sum, d) => sum + d.energy_usage_kwh, 0);
+    totalKwh += untrackedKwh
+    const devicePercentages = devices.map(d => (d.energy_usage_kwh / totalKwh) * 100);
+    if (untrackedKwh >= 0) {
+      deviceNames.push("Untracked");
+      devicePercentages.push((untrackedKwh / totalKwh) * 100);
+    }
     const backgroundColors = [
       "#3cc", "#96c", "#fa3", "#e77", "#7c5", "#4b70c0", "#ccc"
     ].slice(0, deviceNames.length);
@@ -1390,11 +1394,13 @@ Kemandirian Energi
         },
         plugins: {
           datalabels: {
+            display: false,
             clip: false,
             color: "black",
             formatter: (value, ctx) => {
-              const label = ctx.chart.data.labels[ctx.dataIndex];
-              return `${value.toFixed(1)}%`;
+              const label = `${value.toFixed(1)}%`;
+              // convert "97.7%" → "9\n7\n.\n7\n%"
+              return label.split("").join("\n");
             },
             anchor: "end",
             align: "end",
@@ -1407,6 +1413,18 @@ Kemandirian Energi
             display: true,
             position: "bottom",
             labels: {
+              generateLabels: (chart) => {
+                const data = chart.data;
+                return data.labels.map((label, i) => {
+                  const value = data.datasets[0].data[i].toFixed(1);
+                  return {
+                    text: `${label} (${value}%)`,
+                    fillStyle: data.datasets[0].backgroundColor[i],
+                    hidden: false,
+                    index: i
+                  };
+                });
+              },
               padding:20,
               font: {
                 size:16,
@@ -1616,14 +1634,14 @@ Kemandirian Energi
       ],
     });
 
-    const sufficiencyValue = {{ source_breakdown.self_sufficiency_percent }};
+    const sufficiencyValue = {{ (source_breakdown.solar_to_home_kwh / executive_summary.current_total_energy_kwh) * 100 }};
     const sufficiency = new Chart(document.getElementById("sufficiency-chart"), {
       type: "doughnut",
       data: {
         labels: ["Low", "High"],
         datasets: [
           {
-            data: [{{source_breakdown.self_sufficiency_percent}}, 100 - {{ source_breakdown.self_sufficiency_percent }}], // DYNAMIC
+            data: [{{ ((source_breakdown.solar_to_home_kwh / executive_summary.current_total_energy_kwh) * 100) }}, 100 - {{  ((source_breakdown.solar_to_home_kwh / executive_summary.current_total_energy_kwh) * 100)  }}], // DYNAMIC
             backgroundColor: ["#ffb703", "#dee2e6"],
             borderWidth: 0,
             cutout: "55%",
