@@ -482,7 +482,7 @@ Kemandirian Energi
           ">
         <div class="flex-grow-1 d-flex">
           <div>
-            <div class="fw-bold text-213a56" style="font-size: 11pt; margin-bottom: 0.7cm; margin-top: 0.3cm">
+            <div class="fw-bold text-213a56" style="font-size: 11pt; margin-bottom: 0.2cm; margin-top: 0.3cm">
               Perangkat
             </div>
 
@@ -568,7 +568,7 @@ Kemandirian Energi
           border-bottom-left-radius: 0px;
         ">
       <div class="fw-bold text-213a56" style="font-size: 9.4pt; margin-bottom: 0.2cm">
-        Optimisasi Biaya
+        Optimasi Biaya Listrik
       </div>
       <div class="d-flex justify-content-center align-items-center bg-white border-a0cbff" style="
             border-radius: 13px;
@@ -1060,7 +1060,7 @@ Kemandirian Energi
             <div class="fw-bold text-213a56" style="font-size: 9pt; margin-bottom: 0.2cm; line-height: 1">
               {{ anomalies_and_opportunities.anomalies[0].anomaly_type }}
             </div>
-            <div class="text-213a56" style="font-size: 6.8pt; line-height: 1">
+            <div class="text-213a56" style="font-size: 6.8pt; line-height: 1; margin-bottom: 0.2cm;">
               {{ anomalies_and_opportunities.anomalies[0].related_device_or_time }}
             </div>
             <div class="fw-bold" style="
@@ -1068,6 +1068,7 @@ Kemandirian Energi
                   color: #dd4244;
                   padding: 0;
                   line-height: 1;
+                  font-size: 11px;
                 ">
               {{ anomalies_and_opportunities.anomalies[0].related_value }}
             </div>
@@ -1296,7 +1297,8 @@ Kemandirian Energi
       fontSize: "13.4pt",
       top: "-0.8cm",
       margin_top: "0.1cm",
-      isArrowUp: false,
+      isArrowUp: {{ ((executive_summary.change_total_energy_percent / 100) > 0) | tojson }},
+      arrowColor: '{{ "#e74c3c" if (executive_summary.change_total_energy_percent / 100) > 0 else "#62cb35" }}'
     });
     createCircularProgress({
       selector: "#blue-circle",
@@ -1384,6 +1386,7 @@ Kemandirian Energi
         },
         plugins: {
           datalabels: {
+            display: false,
             clip: false,
             color: "black",
             formatter: (value, ctx) => {
@@ -1401,6 +1404,18 @@ Kemandirian Energi
             display: true,
             position: "bottom",
             labels: {
+              generateLabels: (chart) => {
+                const data = chart.data;
+                return data.labels.map((label, i) => {
+                  const value = data.datasets[0].data[i].toFixed(1);
+                  return {
+                    text: `${label} (${value}%)`,
+                    fillStyle: data.datasets[0].backgroundColor[i],
+                    hidden: false,
+                    index: i
+                  };
+                });
+              },
               padding:20,
               font: {
                 size:16,
