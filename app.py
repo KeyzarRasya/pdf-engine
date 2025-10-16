@@ -1,5 +1,5 @@
 import math
-from helper.filter import num_round, format_rupiah, format_kwh, format_hour, hour_to_period
+from helper.filter import num_round, format_rupiah, format_kwh, format_hour, hour_to_period, ceil_value_with_unit
 from helper.checker import check_missing_key, using_solar
 from helper.progress import get_progress_summary
 from playwright.sync_api import sync_playwright
@@ -18,6 +18,7 @@ app.jinja_env.filters["rupiah"] = format_rupiah
 app.jinja_env.filters["kwh"] = format_kwh
 app.jinja_env.filters["ampm"] = format_hour
 app.jinja_env.filters["period"] = hour_to_period
+app.jinja_env.filters["anomalies_unit"] = ceil_value_with_unit
 
 @app.route("/report/residential/html", methods=["GET"])
 def residential_html():

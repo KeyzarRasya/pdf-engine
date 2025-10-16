@@ -1,3 +1,6 @@
+import re
+import math
+
 def format_rupiah(value):
     try:
         value = int(value)
@@ -54,3 +57,25 @@ def hour_to_period(hour: int) -> str:
 
 def num_round(num):
     return round(num)
+
+def ceil_value_with_unit(value: str) -> str:
+    """
+    Parse a string like '1,801.77 kWh', ceil the numeric value,
+    and return it merged back as '1802 kWh'.
+    """
+    if not isinstance(value, str) or not value.strip():
+        return value  # return as-is if empty or not string
+
+    # Extract numeric and unit parts
+    match = re.match(r'([\d,\.]+)\s*(.*)', value.strip())
+    if not match:
+        return value  # fallback if it doesn't match pattern
+
+    numeric_part, unit_part = match.groups()
+    # Clean numeric (remove commas, convert to float)
+    try:
+        num = float(numeric_part.replace(',', ''))
+        num_ceil = math.ceil(num)
+        return f"{num_ceil} {unit_part}".strip()
+    except ValueError:
+        return value  # fallback if numeric conversion fails
