@@ -490,7 +490,7 @@ Kemandirian Energi
               <canvas id="myPieChart" width="559" height="464" style="width: 100%; height: 100%"></canvas>
             </div>
           </div>
-          <div class="d-flex flex-column justify-content-center" style="width: cm">
+          <div class="d-flex flex-column justify-content-center" style="width: 4cm">
 
             <!-- Top Consume -->
             <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
@@ -1072,7 +1072,7 @@ Kemandirian Energi
                   padding: 0;
                   line-height: 1;
                 ">
-              {{ anomalies_and_opportunities.anomalies[0].related_value }}
+              {{ anomalies_and_opportunities.anomalies[0].related_value | anomalies_unit }}
             </div>
           </div>
         </div>
@@ -1316,8 +1316,7 @@ Kemandirian Energi
       isKwh: true,
       // kwhText: "({{ device_insights.top_change_plus_comparison_kwh | kwh  }} kWh)", // DYNAMIC
       kwhLeft: "0cm",
-      arrowColor: "#e58383",
-      isArrowUp: {{ ((device_insights.top_consume_percent / 100) > 0 ) | tojson }},
+      isArrow: false
     });
     createCircularProgress({
       selector: "#lampu-circle",
@@ -1333,8 +1332,7 @@ Kemandirian Energi
       isKwh: true,
       // kwhText: "({{ device_insights.top_change_plus_comparison_kwh | kwh  }} kWh)", // DYNAMIC
       kwhLeft: "0cm",
-      arrowColor: "#e58383",
-      isArrowUp: {{ ((device_insights.top_change_plus_percent / 100) > 0 ) | tojson }}
+      isArrow: false
     });
     createCircularProgress({
       selector: "#kulkas-circle",
@@ -1350,7 +1348,7 @@ Kemandirian Energi
       isKwh: true,
       // kwhText: "({{ device_insights.top_change_min_comparison_kwh | kwh }} kWh)", // DYNAMIC
       kwhLeft: "0cm",
-      isArrowUp: {{ ((device_insights.top_change_min_percent / 100) > 0 ) | tojson }},
+      isArrow: false
     });
 
     const ctx = document.getElementById("myPieChart").getContext("2d");

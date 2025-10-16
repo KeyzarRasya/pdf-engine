@@ -491,7 +491,7 @@ Kemandirian Energi
               <canvas id="myPieChart" width="559" height="464" style="width: 100%; height: 100%"></canvas>
             </div>
           </div>
-          <div class="d-flex flex-column justify-content-center" style="width: cm">
+          <div class="d-flex flex-column justify-content-center" style="width: 4cm">
 
             <!-- Top Consume -->
             <div class="d-flex justify-content-center align-items-center blue-gradient-bg border-a0cbff" 
@@ -1070,7 +1070,7 @@ Kemandirian Energi
                   line-height: 1;
                   font-size: 11px;
                 ">
-              {{ anomalies_and_opportunities.anomalies[0].related_value }}
+              {{ anomalies_and_opportunities.anomalies[0].related_value | anomalies_unit}}
             </div>
           </div>
         </div>
