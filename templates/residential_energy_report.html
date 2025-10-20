@@ -312,7 +312,7 @@
               Perubahan Performa
             </div>
             <div class="text-213a56" style="font-size: 5.3pt">
-              {{ energy_consumption_overview.usage_trend_kwh | kwh }} kWh | {{ energy_consumption_overview.usage_trend_percent | kwh }} %
+              {{ energy_consumption_overview.usage_trend_kwh | kwh }} kWh | {{ executive_summary.change_total_energy_percent | kwh }} %
               <!-- DYNAMIC  -->
             </div>
           </div>
@@ -353,7 +353,7 @@
               <!-- DYNAMIC  -->
             </div>
           </div>
-          <img src="{{ url_for('static', filename='assets/img/line.png') }} " style="width: 2.5cm; height: 2.5cm" />
+          <img src="{{ url_for('static', filename='assets/img/line-capt.png') }} " style="width: 2.5cm; height: 2.5cm" />
           <div class="d-flex flex-column align-items-center border-e58383 rounded-circle"
             style="width: 1.42cm; height: 1.42cm; outline: 2px solid #e58383">
             <img style="width: 0.56cm; height: 0.59cm; margin-top: 0.2cm" src="{{ url_for('static', filename='assets/img/home.png') }} " />
@@ -1569,14 +1569,16 @@ Kemandirian Energi
     const isLeft = {{ source_breakdown.grid_import_kwh }} > {{ source_breakdown.grid_export_kwh }}
     const nett = Math.abs({{ source_breakdown.grid_import_kwh }} - {{ source_breakdown.grid_export_kwh }})
     const gridPercent = (nett / maxGrid) * 100;
-    const value = isLeft? 50 - ((gridPercent / 100) * 50) : gridPercent;
+    const totalGrid = {{ source_breakdown.grid_import_kwh }} + {{ source_breakdown.grid_export_kwh }};
+    const gridImportPercent = ({{ source_breakdown.grid_import_kwh }} / totalGrid) * 100;
+    const value = gridImportPercent
     const gaugeChart = new Chart(document.getElementById("gaugeChart"), {
       type: "doughnut",
       data: {
         labels: ["Low", "High"],
         datasets: [
           {
-            data: [50, 50], // DYNAMIC
+            data: [gridImportPercent, (gridImportPercent - 100)], // DYNAMIC
             backgroundColor: ["#5a86d6", "#9370db"],
             borderWidth: 0,
             cutout: "55%",
@@ -1593,43 +1595,63 @@ Kemandirian Energi
         },
       },
       plugins: [
-        {
-          id: "needle",
-          afterDatasetDraw(chart, args, options) {
-            const {
-              ctx,
-              chartArea: {width, height, top},
-              data,
-            } = chart;
-            const needleValue = value;
-            const angle = Math.PI + (needleValue / 100) * Math.PI;
+  {
+    id: "needle",
+    afterDatasetDraw(chart, args, options) {
+      const {
+        ctx,
+        chartArea: { width, height, top },
+        data,
+      } = chart;
+      const needleValue = value;
+      const angle = Math.PI + (needleValue / 100) * Math.PI;
 
-            const cx = chart.getDatasetMeta(0).data[0].x;
-            const cy = chart.getDatasetMeta(0).data[0].y;
-            const radius = chart.getDatasetMeta(0).data[0].outerRadius;
+      const cx = chart.getDatasetMeta(0).data[0].x;
+      const cy = chart.getDatasetMeta(0).data[0].y;
+      const radius = chart.getDatasetMeta(0).data[0].outerRadius;
 
-            const needleLength = radius * 0.9;
-            const needleRadius = 6;
+      const needleLength = radius * 0.9;
+      const needleRadius = 6;
 
-            const x = cx + needleLength * Math.cos(angle);
-            const y = cy + needleLength * Math.sin(angle);
+      const x = cx + needleLength * Math.cos(angle);
+      const y = cy + needleLength * Math.sin(angle);
 
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(x, y);
-            ctx.lineWidth = 5;
-            ctx.strokeStyle = "#1d2b47";
-            ctx.stroke();
-            ctx.restore();
+      // === Draw needle line ===
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#1d2b47";
+      ctx.stroke();
+      ctx.restore();
 
-            ctx.beginPath();
-            ctx.arc(cx, cy, needleRadius, 0, Math.PI * 2);
-            ctx.fillStyle = "#1d2b47";
-            ctx.fill();
-          },
-        },
-      ],
+      // === Draw arrow head ===
+      const headLength = 14; // length of the arrowhead
+      const headAngle = Math.PI / 10; // spread of arrowhead wings
+
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(
+        x - headLength * Math.cos(angle - headAngle),
+        y - headLength * Math.sin(angle - headAngle)
+      );
+      ctx.lineTo(
+        x - headLength * Math.cos(angle + headAngle),
+        y - headLength * Math.sin(angle + headAngle)
+      );
+      ctx.closePath();
+      ctx.fillStyle = "#1d2b47";
+      ctx.fill();
+
+      // === Draw center circle ===
+      ctx.beginPath();
+      ctx.arc(cx, cy, needleRadius, 0, Math.PI * 2);
+      ctx.fillStyle = "#1d2b47";
+      ctx.fill();
+    },
+  },
+]
     });
 
     const sufficiencyValue = {{ (source_breakdown.solar_to_home_kwh / executive_summary.current_total_energy_kwh) * 100 }};
