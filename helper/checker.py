@@ -105,4 +105,4 @@ def check_missing_key(data):
                 data[key][rd_key] = 0
 
 def using_solar(data):
-    return data['source_breakdown']['solar_to_home_kwh'] > 0
+    return data['source_breakdown']['solar_to_home_kwh'] > 0 or data['solar_battery_performance']['solar_utilization_percent'] > 0
