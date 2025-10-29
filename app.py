@@ -10,6 +10,8 @@ from flask import Flask, request, render_template, send_file, make_response
 app = Flask(__name__)
 storage = {}
 
+EXPECTED_TOKEN = "75519e83-0df9-4634-9d47-3bc6ef5534ad"
+
 logger = logging.getLogger("gunicorn.error")
 
 
@@ -119,6 +121,15 @@ def residential_html():
 
 @app.route("/report/residential/pdf", methods=["POST"])
 def residential_pdf():
+
+    auth_header = request.headers.get("Authorization")
+    if not auth_header or not auth_header.startswith("Token "):
+        return {"error": "Missing or invalid Authorization header"}, 401
+
+    token = auth_header.split("Token ")[1].strip()
+    if token != EXPECTED_TOKEN:
+        return {"error": "Unauthorized"}, 403
+
     data = request.get_json()
     check_missing_key(data)
     

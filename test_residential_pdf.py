@@ -7,6 +7,8 @@ import pytest
 from app import app  # Import the Flask app
 
 
+TOKEN = "75519e83-0df9-4634-9d47-3bc6ef5534ad"
+
 class TestResidentialPDFFunctionality:
     """Test suite for the residential PDF generation endpoint"""
     
@@ -131,7 +133,8 @@ class TestResidentialPDFFunctionality:
         
         response = client.post('/report/residential/pdf', 
                                json=test_data,
-                               content_type='application/json')
+                               content_type='application/json',
+                               headers={"Authorization": f"Token {TOKEN}"})
         
         assert response.status_code == 200
         assert response.content_type == 'application/pdf'
@@ -185,7 +188,8 @@ class TestResidentialPDFFunctionality:
         
         response = client.post('/report/residential/pdf', 
                                json=incomplete_data,
-                               content_type='application/json')
+                               content_type='application/json',
+                               headers={"Authorization": f"Token {TOKEN}"})
         
         # Should still succeed because checker.py fills in missing values
         assert response.status_code == 200
@@ -231,7 +235,8 @@ class TestResidentialPDFFunctionality:
         
         response = client.post('/report/residential/pdf', 
                                json=minimal_data,
-                               content_type='application/json')
+                               content_type='application/json',
+                               headers={"Authorization": f"Token {TOKEN}"})
         
         # Should still succeed because checker.py creates empty dicts for missing sections
         assert response.status_code == 200
@@ -242,7 +247,8 @@ class TestResidentialPDFFunctionality:
         # Send non-JSON data
         response = client.post('/report/residential/pdf',
                                data='invalid json',
-                               content_type='application/json')
+                               content_type='application/json',
+                               headers={"Authorization": f"Token {TOKEN}"})
         
         # Should return 400 for invalid JSON
         assert response.status_code == 400
@@ -251,7 +257,8 @@ class TestResidentialPDFFunctionality:
         """Test the PDF endpoint with empty request body"""
         response = client.post('/report/residential/pdf',
                                data='',
-                               content_type='application/json')
+                               content_type='application/json',
+                               headers={"Authorization": f"Token {TOKEN}"})
         
         # Empty request body should fail
         assert response.status_code == 400
@@ -374,7 +381,9 @@ class TestResidentialPDFFunctionality:
         
         response = client.post('/report/residential/pdf', 
                                json=test_data,
-                               content_type='application/json')
+                               content_type='application/json',
+                               headers={"Authorization": f"Token {TOKEN}"}
+                               )
         
         # Should fail with server error if Playwright fails
         assert response.status_code == 500
