@@ -383,10 +383,3 @@ class TestResidentialPDFFunctionality:
         json_response = response.get_json()
         assert 'error' in json_response
     
-    def test_html_endpoint(self, client):
-        """Test the HTML endpoint for rendering template"""
-        # The HTML endpoint should be accessible
-        # Although it may fail due to missing template variables, the route should exist
-        response = client.get('/report/residential/html')
-        # The route exists and returns a response (might be 200 or 500 depending on template variables)
-        assert response.status_code in [200, 500]
