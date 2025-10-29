@@ -146,5 +146,10 @@ def residential_pdf():
                          as_attachment=True, download_name="report.pdf")
 
 
+@app.route("/health")
+def health_check():
+    return {"status": "ok"}
+
+
 if __name__ == "__main__":
     app.run(debug=False)
