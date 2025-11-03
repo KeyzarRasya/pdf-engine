@@ -28,7 +28,6 @@ playwright = sync_playwright().start()
 browser = playwright.chromium.launch()
 lock = threading.Lock()
 
-
 @app.route("/report/residential/pdf", methods=["POST"])
 def residential_pdf():
 
@@ -52,7 +51,7 @@ def residential_pdf():
         try:
             with lock:
                 page = browser.new_page()
-                page.set_content(html_content, wait_until="load")
+                page.set_content(html_content, wait_until="networkidle")
                 page.pdf(path=tmp_pdf.name, 
                         format="A4",
                         print_background=True,
