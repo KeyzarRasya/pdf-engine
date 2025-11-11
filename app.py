@@ -30,6 +30,7 @@ lock = threading.Lock()
 
 @app.route("/report/residential/pdf", methods=["POST"])
 def residential_pdf():
+    logger.info("IN")
 
     auth_header = request.headers.get("Authorization")
     if not auth_header or not auth_header.startswith("Token "):
