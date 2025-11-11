@@ -1356,7 +1356,9 @@ Kemandirian Energi
     const devices = {{ device_insights.devices | tojson }};
     const deviceNames = devices.map(d => d.device_name);
     let totalKwh = devices.reduce((sum, d) => sum + d.energy_usage_kwh, 0);
-    totalKwh += untrackedKwh
+    if (untrackedKwh < 0) {
+      totalKwh += untrackedKwh
+    }
     const devicePercentages = devices.map(d => (d.energy_usage_kwh / totalKwh) * 100);
     if (untrackedKwh >= 0) {
       deviceNames.push("Untracked");
